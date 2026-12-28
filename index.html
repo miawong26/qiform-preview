@@ -1,0 +1,2565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="At your first breath, five elemental currents set the hidden rhythm of who you love, how you rise, and when your tide turns." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="QIFORM — Before You Spoke, Time Already Knew Your Shape" />
+  <meta property="og:description" content="Explore the interactive Eastern Renaissance Five-Element gallery and unseal your birth timestamp in 60 seconds." />
+  <meta property="og:image" content="https://miawong26.github.io/qiform-preview/assets/hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://miawong26.github.io/qiform-preview/assets/hero.jpg" />
+  <title>QIFORM — Before You Spoke, Time Already Knew Your Shape</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* =====================================================================
+       PER-LANGUAGE TYPOGRAPHY & LINE-HEIGHT CALIBRATION MATRIX
+       (EN · JA · ZH-Hant · ES · FR)
+       ===================================================================== */
+    .ren-site,
+    .ren-site[data-lang="en"] {
+      --gold: #E8C693;
+      --font-serif-active: 'Cormorant Garamond', 'Didot', 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-sans-active: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --lh-display: 1.04;
+      --lh-display-mobile: 1.09;
+      --lh-h2: 1.13;
+      --lh-h3: 1.20;
+      --lh-body: 1.68;
+      --lh-eyebrow: 1.35;
+      --lh-btn: 1.25;
+
+      --fs-display-scale: 1;
+      --fs-h2-scale: 1;
+      --fs-h3-scale: 1;
+      --fs-body-scale: 1;
+      --fs-btn-scale: 1;
+      --fs-eyebrow: 10.5px;
+      --fs-billboard-cqw: 2.02cqw;
+
+      --ls-display: -0.015em;
+      --ls-body: 0em;
+      --ls-eyebrow: 0.17em;
+      --ls-btn: 0.12em;
+      --tt-eyebrow: uppercase;
+
+      container-type: inline-size;
+      container-name: siteview;
+      background-color: #0B0D0C;
+      color: #F6F1E7;
+      font-family: var(--font-sans-active);
+      position: relative;
+    }
+
+    /* Romance Scripts (Español & Français): prevent É/Á/Ó/À diacritic vertical collision & tame 30%-longer words */
+    .ren-site[data-lang="es"],
+    .ren-site[data-lang="fr"] {
+      --lh-display: 1.16;
+      --lh-display-mobile: 1.20;
+      --lh-h2: 1.22;
+      --lh-h3: 1.26;
+      --lh-body: 1.74;
+      --lh-eyebrow: 1.42;
+      --lh-btn: 1.30;
+
+      --fs-display-scale: 0.86;
+      --fs-h2-scale: 0.88;
+      --fs-h3-scale: 0.92;
+      --fs-body-scale: 0.97;
+      --fs-btn-scale: 0.92;
+      --fs-eyebrow: 10.5px;
+      --fs-billboard-cqw: 1.56cqw;
+
+      --ls-display: -0.01em;
+      --ls-eyebrow: 0.11em;
+      --ls-btn: 0.07em;
+    }
+
+    /* Japanese (日本語): Mincho editorial stack, generous kana/kanji line leading & strict kinsoku line-breaking */
+    .ren-site[data-lang="ja"] {
+      --font-serif-active: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', Georgia, serif;
+      --font-sans-active: 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --lh-display: 1.34;
+      --lh-display-mobile: 1.36;
+      --lh-h2: 1.38;
+      --lh-h3: 1.38;
+      --lh-body: 1.90;
+      --lh-eyebrow: 1.50;
+      --lh-btn: 1.40;
+
+      --fs-display-scale: 0.74;
+      --fs-h2-scale: 0.79;
+      --fs-h3-scale: 0.86;
+      --fs-body-scale: 0.94;
+      --fs-btn-scale: 0.96;
+      --fs-eyebrow: 12px;
+      --fs-billboard-cqw: 2.05cqw;
+
+      --ls-display: 0.04em;
+      --ls-body: 0.02em;
+      --ls-eyebrow: 0.12em;
+      --ls-btn: 0.08em;
+      --tt-eyebrow: none;
+    }
+
+    /* Traditional Chinese (繁體中文): Classical Songti/Mingti stack, breathable square-glyph leading */
+    .ren-site[data-lang="zh-Hant"] {
+      --font-serif-active: 'Noto Serif TC', 'Songti TC', 'STSong', 'PMingLiU', Georgia, serif;
+      --font-sans-active: 'PingFang TC', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --lh-display: 1.30;
+      --lh-display-mobile: 1.34;
+      --lh-h2: 1.35;
+      --lh-h3: 1.35;
+      --lh-body: 1.86;
+      --lh-eyebrow: 1.48;
+      --lh-btn: 1.40;
+
+      --fs-display-scale: 0.78;
+      --fs-h2-scale: 0.82;
+      --fs-h3-scale: 0.88;
+      --fs-body-scale: 0.96;
+      --fs-btn-scale: 0.98;
+      --fs-eyebrow: 12px;
+      --fs-billboard-cqw: 2.05cqw;
+
+      --ls-display: 0.05em;
+      --ls-body: 0.03em;
+      --ls-eyebrow: 0.14em;
+      --ls-btn: 0.10em;
+      --tt-eyebrow: none;
+    }
+
+    .f-serif { font-family: var(--font-serif-active); }
+    .f-sans { font-family: var(--font-sans-active); }
+    .f-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .t-balance { text-wrap: balance; }
+    .t-pretty { text-wrap: pretty; }
+
+    .eyebrow-text {
+      font-family: var(--font-mono);
+      font-size: var(--fs-eyebrow);
+      line-height: var(--lh-eyebrow);
+      letter-spacing: var(--ls-eyebrow);
+      text-transform: var(--tt-eyebrow);
+    }
+
+    .copy-body {
+      font-family: var(--font-sans-active);
+      font-size: calc(15px * var(--fs-body-scale));
+      line-height: var(--lh-body);
+      letter-spacing: var(--ls-body);
+    }
+
+    .drop-swash {
+      font-family: var(--font-serif-active);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.24em;
+      line-height: 0.88;
+      color: var(--gold);
+      padding-right: 0.04em;
+    }
+    .ren-site[data-lang="es"] .drop-swash,
+    .ren-site[data-lang="fr"] .drop-swash {
+      font-size: 1.15em;
+      line-height: 0.96;
+      overflow: visible;
+    }
+    /* CJK Protection: never synthesize slanted oblique CJK glyphs */
+    .ren-site[data-lang="ja"] em,
+    .ren-site[data-lang="ja"] .italic,
+    .ren-site[data-lang="zh-Hant"] em,
+    .ren-site[data-lang="zh-Hant"] .italic {
+      font-style: normal !important;
+    }
+    .ren-site[data-lang="ja"] .drop-swash,
+    .ren-site[data-lang="zh-Hant"] .drop-swash {
+      font-style: normal !important;
+      font-size: 1.08em;
+      font-weight: 500;
+      line-height: 1.0;
+      padding-right: 0.02em;
+    }
+    .ren-site[data-lang="ja"] h1,
+    .ren-site[data-lang="ja"] h2,
+    .ren-site[data-lang="ja"] p,
+    .ren-site[data-lang="zh-Hant"] h1,
+    .ren-site[data-lang="zh-Hant"] h2,
+    .ren-site[data-lang="zh-Hant"] p {
+      line-break: strict;
+    }
+    .ren-site[data-lang="ja"] .eyebrow-text,
+    .ren-site[data-lang="zh-Hant"] .eyebrow-text {
+      font-family: var(--font-sans-active);
+      font-weight: 500;
+    }
+
+    /* =====================================================================
+       ZERO-INLINE-STYLE HIGH-CONTRAST BUTTON SYSTEM (WCAG AAA >= 12.2:1)
+       ===================================================================== */
+    .qf-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      line-height: var(--lh-btn);
+      letter-spacing: var(--ls-btn);
+      text-transform: var(--tt-eyebrow);
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 150ms ease, box-shadow 180ms ease;
+    }
+    .qf-btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(232, 198, 147, 0.38);
+    }
+    .ren-site[data-lang="ja"] .qf-btn,
+    .ren-site[data-lang="zh-Hant"] .qf-btn {
+      font-family: var(--font-sans-active);
+    }
+
+    /* 1. Sticky Header Primary CTA */
+    .btn-header-cta {
+      height: 34px;
+      padding: 0 11px;
+      font-size: calc(10.5px * var(--fs-btn-scale));
+      background-color: rgba(232, 198, 147, 0.10);
+      color: #F5E0B7;
+      border: 1px solid rgba(232, 198, 147, 0.58);
+    }
+    .btn-header-cta:hover {
+      background-color: #E8C693;
+      color: #0B0D0C;
+      border-color: #E8C693;
+    }
+
+    /* 2. Prologue Secondary & Primary Buttons */
+    .btn-hero-secondary {
+      min-height: 46px;
+      padding: 11px 20px;
+      font-size: calc(11.5px * var(--fs-btn-scale));
+      background-color: rgba(11, 13, 12, 0.58);
+      color: #FAF6EE;
+      border: 1px solid rgba(250, 246, 238, 0.46);
+      backdrop-filter: blur(8px);
+    }
+    .btn-hero-secondary:hover {
+      background-color: #FAF6EE;
+      color: #0B0D0C;
+      border-color: #FAF6EE;
+      transform: translateY(-1px);
+    }
+
+    .btn-hero-primary {
+      min-height: 46px;
+      padding: 11px 24px;
+      font-size: calc(11.5px * var(--fs-btn-scale));
+      font-weight: 600;
+      background-color: #E8C693;
+      color: #0B0D0C;
+      border: 1px solid #E8C693;
+    }
+    .btn-hero-primary:hover {
+      background-color: #F5DFBA;
+      color: #0B0D0C;
+      border-color: #F5DFBA;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 26px rgba(232, 198, 147, 0.24);
+    }
+
+    /* 3. Oil Chapters Ghost-Gold Buttons (Acts 1–3B) */
+    .btn-act-gold {
+      min-height: 42px;
+      padding: 9px 20px;
+      font-size: calc(11.5px * var(--fs-btn-scale));
+      background-color: rgba(12, 15, 14, 0.78);
+      color: #FAF6EE;
+      border: 1px solid #E8C693;
+      backdrop-filter: blur(8px);
+    }
+    .btn-act-gold:hover {
+      background-color: #E8C693;
+      color: #0B0D0C;
+      border-color: #E8C693;
+      transform: translateY(-1px);
+    }
+
+    /* 4. Act 4 Copperplate Engraving Buttons — Crisp 17.3:1 Pitch-Black Ink on Ivory Paper Hover */
+    .btn-engraving {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 20px;
+      font-size: calc(11.5px * var(--fs-btn-scale));
+      font-weight: 600;
+      background-color: #0D0F0E;
+      color: #FAF8F5;
+      border: 1px solid rgba(250, 246, 238, 0.50);
+    }
+    .btn-engraving:hover {
+      background-color: #F4EFE4;
+      color: #0B0D0C;
+      border-color: #F4EFE4;
+      transform: translateY(-1px);
+    }
+
+    /* 5. Finale Solid Antique-Gold Submit Button */
+    .btn-imprint-submit {
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 24px;
+      font-size: calc(12.5px * var(--fs-btn-scale));
+      font-weight: 600;
+      background-color: #E8C693;
+      color: #0E100F;
+      border: 1px solid #E8C693;
+      box-shadow: 0 10px 28px rgba(232, 198, 147, 0.20);
+    }
+    .btn-imprint-submit:hover {
+      background-color: #F5DFBA;
+      color: #0B0D0C;
+      border-color: #F5DFBA;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 32px rgba(232, 198, 147, 0.28);
+    }
+
+    /* Header Language Switcher */
+    .lang-trigger-btn {
+      height: 34px;
+      padding: 0 9px;
+      border-radius: 4px;
+      background-color: rgba(18, 21, 20, 0.65);
+      border: 1px solid rgba(232, 198, 147, 0.26);
+      color: #DED7C9;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+    .lang-trigger-btn:hover,
+    .lang-trigger-btn[aria-expanded="true"] {
+      background-color: rgba(232, 198, 147, 0.14);
+      border-color: rgba(232, 198, 147, 0.68);
+      color: #FAF6EE;
+    }
+    .lang-menu-panel {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      min-width: 176px;
+      background-color: #141716;
+      border: 1px solid rgba(232, 198, 147, 0.34);
+      border-radius: 6px;
+      padding: 5px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.72);
+      z-index: 60;
+    }
+    .lang-option-btn {
+      width: 100%;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: #E2DBD0;
+      background-color: transparent;
+      border: none;
+      border-left: 2px solid transparent;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .lang-option-btn:hover {
+      background-color: rgba(232, 198, 147, 0.14);
+      color: #FAF6EE;
+    }
+    .lang-option-btn.is-active {
+      background-color: rgba(232, 198, 147, 0.10);
+      color: #E8C693;
+      border-left-color: #E8C693;
+      font-weight: 600;
+    }
+
+    /* In-Painting Prop Interactive Buttons */
+    .phone-cta-bar {
+      background-color: #1B1814;
+      color: #F7F2E8;
+      border-radius: 2px;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+    .phone-screen-btn:hover .phone-cta-bar {
+      background-color: #8F3422;
+      color: #FFF9F0;
+    }
+    .card-hotspot-btn {
+      border: 1px solid rgba(232, 198, 147, 0.18);
+      border-radius: 3px;
+      background-color: transparent;
+      transition: border-color 220ms ease, box-shadow 220ms ease;
+    }
+    .card-hotspot-btn:hover {
+      border-color: rgba(232, 198, 147, 0.85);
+      box-shadow: 0 0 24px rgba(232, 198, 147, 0.38);
+    }
+    .billboard-main-text {
+      white-space: nowrap;
+      font-size: clamp(8.5px, var(--fs-billboard-cqw), 26px);
+      line-height: 1.15;
+      color: #FAF6EE;
+      transition: color 180ms ease;
+    }
+    .billboard-hotspot-btn:hover .billboard-main-text {
+      color: #FCE0AF;
+    }
+
+    /* AM / PM Segmented Buttons */
+    .ampm-btn {
+      background-color: transparent;
+      color: #9A9284;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+    .ampm-btn:hover:not(:disabled) {
+      color: #FAF6EE;
+    }
+    .ampm-btn.is-active {
+      background-color: rgba(232, 198, 147, 0.18);
+      color: #FAF6EE;
+      border-color: rgba(232, 198, 147, 0.48);
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       PROLOGUE 5-ARTIFACT LARGE SCULPTED HITBOXES & ELEMENTAL HALO RINGS
+       ===================================================================== */
+    @keyframes haloPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.85; }
+      50% { transform: translate(-50%, -50%) scale(1.55); opacity: 0.20; }
+    }
+    .art-pin {
+      --pin-accent: #E8C693;
+      position: absolute;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(232, 198, 147, 0.0) 0%, transparent 70%);
+      border: none;
+      pointer-events: auto;
+      transition: transform 240ms ease;
+    }
+    /* Outer sculpted aura ring when hovered or active */
+    .art-pin::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 62px;
+      height: 62px;
+      transform: translate(-50%, -50%) scale(0.72);
+      border-radius: 50%;
+      border: 1px solid var(--pin-accent);
+      opacity: 0;
+      box-shadow: 0 0 26px 2px var(--pin-accent);
+      transition: opacity 240ms ease, transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      pointer-events: none;
+    }
+    .art-pin:hover::after,
+    .art-pin.active::after {
+      opacity: 0.62;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    /* Inner breathing pulse ring */
+    .art-pin::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--pin-accent);
+      border-radius: 50%;
+      animation: haloPulse 2.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .art-pin-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #FFF4DF;
+      box-shadow: 0 0 14px 4px var(--pin-accent);
+      transition: transform 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+      pointer-events: none;
+    }
+    .art-pin:hover .art-pin-dot,
+    .art-pin.active .art-pin-dot {
+      transform: scale(1.45);
+      background: #FFFFFF;
+    }
+
+    /* Artifact Info Card Smooth Cross-Fade & 5-Element Micro-Selector Bars */
+    .artifact-card-shell {
+      transition: border-color 260ms ease, box-shadow 260ms ease;
+    }
+    .artifact-text-swap {
+      transition: opacity 170ms ease, transform 170ms ease;
+    }
+    .artifact-text-swap.is-swapping {
+      opacity: 0.18;
+      transform: translateY(3px);
+    }
+    .elem-bar-btn {
+      width: 20px;
+      height: 5px;
+      border-radius: 1.5px;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      opacity: 0.34;
+      transition: opacity 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+    }
+    .elem-bar-btn:hover {
+      opacity: 0.75;
+      transform: scaleY(1.35);
+    }
+    .elem-bar-btn.is-active {
+      opacity: 1;
+      transform: scaleY(1.45);
+      box-shadow: 0 0 10px currentColor;
+    }
+
+    /* =====================================================================
+       LIVING 2.5D GALLERY CAMERA DOLLY, PARALLAX & PROP FOIL SHEEN
+       ===================================================================== */
+    .oil-camera-plane {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform-origin: 56% 50%;
+      will-change: transform, filter;
+    }
+    .oil-camera-plane.origin-left-art {
+      transform-origin: 44% 50%;
+    }
+    .oil-light-glaze {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      mix-blend-mode: soft-light;
+      opacity: 0.72;
+      background: radial-gradient(
+        circle 380px at var(--glaze-x, 62%) var(--glaze-y, 46%),
+        rgba(255, 231, 182, 0.52) 0%,
+        rgba(232, 198, 147, 0.16) 44%,
+        transparent 76%
+      );
+      transition: opacity 280ms ease;
+    }
+    .ambient-motes-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 12;
+      opacity: 0.75;
+    }
+
+    /* Diagonal Metallic Foil & Glass Sheen Across Painted Modern Props */
+    @keyframes foilSweep {
+      0%, 18% { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
+      35% { opacity: 0.85; }
+      58%, 100% { transform: translateX(220%) skewX(-22deg); opacity: 0; }
+    }
+    .prop-foil-sheen {
+      position: absolute;
+      overflow: hidden;
+    }
+    .prop-foil-sheen::after {
+      content: "";
+      position: absolute;
+      top: -15%;
+      bottom: -15%;
+      left: 0;
+      width: 48%;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 243, 214, 0.34) 50%, transparent 100%);
+      transform: translateX(-140%) skewX(-22deg);
+      animation: foilSweep 5.6s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+    }
+    .phone-screen-btn.prop-foil-sheen::after {
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.42) 50%, transparent 100%);
+      animation-delay: 0.8s;
+    }
+    .card-hotspot-btn.prop-foil-sheen::after {
+      background: linear-gradient(90deg, transparent 0%, rgba(248, 220, 164, 0.48) 50%, transparent 100%);
+      animation-delay: 1.9s;
+    }
+    .billboard-hotspot-btn.prop-foil-sheen::after {
+      background: linear-gradient(90deg, transparent 0%, rgba(252, 224, 175, 0.24) 50%, transparent 100%);
+      animation-delay: 2.8s;
+    }
+    .phone-bar-fill {
+      transition: width 950ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Dark Museum Candlelit Ledger Form Fields */
+    .ledger-field {
+      color-scheme: dark;
+      width: 100%;
+      min-width: 0;
+      height: 44px;
+      background: #141716;
+      border: 1px solid rgba(232, 198, 147, 0.24);
+      border-radius: 4px;
+      color: #FAF6EE;
+      font-size: 15.5px;
+      padding: 0 11px;
+      transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+    }
+    .ledger-field:hover:not(:disabled) {
+      background: #181C1A;
+      border-color: rgba(232, 198, 147, 0.46);
+    }
+    .ledger-field::placeholder {
+      color: #8A8275;
+      font-family: var(--font-serif-active);
+      font-style: italic;
+      font-size: 16px;
+    }
+    .ren-site[data-lang="ja"] .ledger-field::placeholder,
+    .ren-site[data-lang="zh-Hant"] .ledger-field::placeholder {
+      font-style: normal;
+      font-size: 14px;
+    }
+    .ledger-field:focus {
+      outline: none;
+      background: #1A1E1C;
+      border-color: #E8C693;
+      box-shadow: 0 0 0 3px rgba(232, 198, 147, 0.16);
+    }
+    .ledger-field:disabled {
+      opacity: 0.36;
+      background: rgba(20, 23, 22, 0.45);
+      border-color: rgba(250, 246, 238, 0.10);
+      cursor: not-allowed;
+    }
+    select.ledger-field option { background: #141716; color: #FAF6EE; }
+
+    /* =====================================================================
+       CONTAINER-QUERY RESPONSIVE SYSTEM (Mobile 390px vs Desktop 16:9 Canvases)
+       ===================================================================== */
+    .w-wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding-left: 14px;
+      padding-right: 14px;
+    }
+    .hero-h1 {
+      font-size: calc(34px * var(--fs-display-scale));
+      line-height: var(--lh-display-mobile);
+      letter-spacing: var(--ls-display);
+    }
+    .act-h2 {
+      font-size: calc(28px * var(--fs-h2-scale));
+      line-height: var(--lh-h2);
+      letter-spacing: var(--ls-display);
+    }
+    .act-h3 {
+      font-size: calc(26px * var(--fs-h3-scale));
+      line-height: var(--lh-h3);
+    }
+    .hero-stage { min-height: 540px; }
+    .act-pad-top { padding-top: 48px; }
+    .imprint-wrap { padding-bottom: 56px; }
+    .form-card-pad { padding: 22px 18px; }
+    .flex-head-row { display: flex; flex-direction: column; gap: 8px; }
+    .diptych-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .two-col-form { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: start; }
+    .date-row { display: grid; grid-template-columns: 5fr 2.8fr 4.2fr; gap: 10px; }
+    .time-row { display: grid; grid-template-columns: 3.4fr 3.4fr 5.2fr; gap: 10px; align-items: end; }
+    .desktop-only-overlay { display: none; }
+    .desktop-only-block { display: none; }
+    .mobile-only-stack { display: block; }
+    .left-chapter-rail { display: none; }
+
+    .oil-stage-16x9 {
+      position: relative;
+      width: 100%;
+    }
+    .oil-stage-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+    .oil-stage-copy-overlay {
+      position: relative;
+      padding: 22px 14px 32px 14px;
+      background: #0D100F;
+    }
+    .oil-copy-left-arch,
+    .oil-copy-left-valley,
+    .oil-copy-right-arch,
+    .oil-copy-right-umber {
+      padding-left: 14px;
+      padding-right: 14px;
+    }
+
+    @container siteview (min-width: 820px) {
+      .w-wrap { padding-left: 44px; padding-right: 44px; }
+      .hero-stage { min-height: 680px; }
+      .act-pad-top { padding-top: 76px; }
+      .imprint-wrap { padding-bottom: 92px; }
+      .form-card-pad { padding: 36px; }
+      .flex-head-row { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+      .diptych-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+      .hero-h1 {
+        font-size: calc(52px * var(--fs-display-scale));
+        line-height: var(--lh-display);
+      }
+      .act-h2 {
+        font-size: calc(38px * var(--fs-h2-scale));
+        line-height: var(--lh-h2);
+      }
+      .btn-header-cta {
+        height: 36px;
+        padding: 0 16px;
+        font-size: calc(11px * var(--fs-btn-scale));
+      }
+      .lang-trigger-btn {
+        height: 36px;
+        padding: 0 11px;
+      }
+      .two-col-form { grid-template-columns: 5fr 7fr; gap: 52px; align-items: center; }
+      .desktop-only-overlay { display: flex; }
+      .desktop-only-block { display: block; }
+      .mobile-only-stack { display: none; }
+
+      .oil-stage-copy-overlay {
+        position: absolute;
+        inset: 0;
+        background: transparent;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        pointer-events: none;
+      }
+      .oil-stage-copy-inner {
+        pointer-events: auto;
+      }
+      /* Right-side editorial slots locked in % to the 16:9 painting's right dark zones */
+      .oil-copy-left-arch {
+        padding-left: 0;
+        padding-right: 0;
+        margin-left: 5.2%;
+        width: 25.5%;
+        max-width: 390px;
+      }
+      .oil-copy-left-valley {
+        padding-left: 0;
+        padding-right: 0;
+        margin-left: 5.2%;
+        width: 34.5%;
+        max-width: 470px;
+      }
+      .oil-copy-right-arch {
+        padding-left: 0;
+        padding-right: 0;
+        margin-left: 54.5%;
+        width: 33.8%;
+        max-width: 425px;
+      }
+      .oil-copy-right-umber {
+        padding-left: 0;
+        padding-right: 0;
+        margin-left: 57.5%;
+        width: 35.0%;
+        max-width: 430px;
+      }
+    }
+
+    @container siteview (min-width: 820px) and (max-width: 1039px) {
+      #act-breath .oil-stage-media { aspect-ratio: auto; height: 550px; }
+      .oil-copy-right-arch { margin-left: 53.5%; width: 38.5%; }
+    }
+
+    @container siteview (min-width: 1040px) {
+      .w-wrap { padding-left: 56px; padding-right: 52px; }
+      .hero-h1 {
+        font-size: calc(60px * var(--fs-display-scale));
+        line-height: var(--lh-display);
+      }
+      .act-h2 {
+        font-size: calc(42px * var(--fs-h2-scale));
+        line-height: var(--lh-h2);
+      }
+      .left-chapter-rail { display: flex; }
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --background: #111211; --foreground: #F4F0E8; --card: #191B19; --border: #2C2E2B;
+      --muted-foreground: #A6A095; --primary: #E8C693; --primary-foreground: #151412;
+      --secondary: #252825; --secondary-foreground: #E8C693;
+    }
+  </style>
+</head>
+<body class="bg-[#0B0D0C] text-[#F6F1E7] antialiased m-0 p-0">
+  <div id="viewport-frame" class="w-full m-0 p-0">
+
+    <div id="ren-root" data-lang="en" class="ren-site relative">
+
+      <!-- ===================================================================
+           PERSISTENT TOP HEADER (Brand + Top-5 Language Switcher + CTA)
+           =================================================================== -->
+      <header class="sticky top-0 z-40" style="background: rgba(10, 12, 11, 0.82); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(246, 241, 231, 0.12);">
+        <div class="w-wrap h-[58px] flex items-center justify-between gap-2">
+          <a href="#act-awakening" class="f-serif tracking-[0.22em] text-[17px] text-[#FAF5EC] no-underline shrink-0">
+            QIFORM
+          </a>
+
+          <div class="flex items-center gap-2 sm:gap-3">
+            <!-- Top-5 Overseas Language Switcher (Zero Capsule, Architectural Dark Dropdown) -->
+            <div id="lang-switcher" class="relative">
+              <button id="lang-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Select Language" class="lang-trigger-btn">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M2 12h20"></path>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+                <span id="lang-current-code">EN</span>
+                <svg id="lang-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-150" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+
+              <div id="lang-menu" role="listbox" aria-label="Languages" class="lang-menu-panel hidden">
+                <button type="button" role="option" data-set-lang="en" class="lang-option-btn is-active">
+                  <span>English</span><span class="f-mono text-[10.5px] opacity-70">EN</span>
+                </button>
+                <button type="button" role="option" data-set-lang="ja" class="lang-option-btn">
+                  <span>日本語</span><span class="f-mono text-[10.5px] opacity-70">JA</span>
+                </button>
+                <button type="button" role="option" data-set-lang="zh-Hant" class="lang-option-btn">
+                  <span>繁體中文</span><span class="f-mono text-[10.5px] opacity-70">繁中</span>
+                </button>
+                <button type="button" role="option" data-set-lang="es" class="lang-option-btn">
+                  <span>Español</span><span class="f-mono text-[10.5px] opacity-70">ES</span>
+                </button>
+                <button type="button" role="option" data-set-lang="fr" class="lang-option-btn">
+                  <span>Français</span><span class="f-mono text-[10.5px] opacity-70">FR</span>
+                </button>
+              </div>
+            </div>
+
+            <button type="button" data-intent="general" data-i18n="headerCta" class="jump-to-form qf-btn btn-header-cta">
+              Unseal My Chart
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- ===================================================================
+           PERMANENT BOTTOM-LEFT SHORT-WORD DIRECTORY + MOLTEN GOLD PROGRESS
+           =================================================================== -->
+      <nav id="chapter-rail" aria-label="Chapters" class="left-chapter-rail fixed left-6 bottom-6 z-30 items-stretch gap-3 px-3.5 py-3 rounded-[4px] text-[10.5px] eyebrow-text" style="background: rgba(10, 12, 11, 0.82); backdrop-filter: blur(12px); border: 1px solid rgba(232, 198, 147, 0.26);">
+        <div class="w-[2px] rounded-[1px] overflow-hidden shrink-0 my-0.5" style="background: rgba(232, 198, 147, 0.16);">
+          <div id="rail-progress-fill" class="w-full" style="height: 16%; background: linear-gradient(180deg, #FCE4B8 0%, #E8C693 100%); box-shadow: 0 0 8px rgba(232,198,147,0.8);"></div>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <a href="#act-awakening" data-rail="act-awakening" data-i18n="railAwakening" class="rail-link no-underline text-[#E8C693] whitespace-nowrap transition">Awakening</a>
+          <a href="#act-breath" data-rail="act-breath" data-i18n="railBreath" class="rail-link no-underline text-[#9E9688] hover:text-[#FAF5EC] whitespace-nowrap transition">The First Breath</a>
+          <a href="#act-currents" data-rail="act-currents" data-i18n="railCurrents" class="rail-link no-underline text-[#9E9688] hover:text-[#FAF5EC] whitespace-nowrap transition">Five Currents</a>
+          <a href="#act-fortune" data-rail="act-fortune" data-i18n="railFortune" class="rail-link no-underline text-[#9E9688] hover:text-[#FAF5EC] whitespace-nowrap transition">Tides of Fortune</a>
+          <a href="#act-gravity" data-rail="act-gravity" data-i18n="railGravity" class="rail-link no-underline text-[#9E9688] hover:text-[#FAF5EC] whitespace-nowrap transition">Gravity &amp; Pulse</a>
+          <a href="#act-imprint" data-rail="act-imprint" data-i18n="railImprint" class="rail-link no-underline text-[#9E9688] hover:text-[#FAF5EC] whitespace-nowrap transition">Your Imprint</a>
+        </div>
+      </nav>
+
+      <!-- ===================================================================
+           ACT 0 / PROLOGUE — AWAKENING
+           =================================================================== -->
+      <section id="act-awakening" data-gallery-stage="hero" class="hero-stage relative flex flex-col justify-between overflow-hidden select-none -mt-[58px] pt-[58px]">
+        <!-- Unified Dolly Plane Containing Painting + WebGL Torchlight + 5 Unobstructed z-30 Object Hitboxes -->
+        <div id="hero-camera-plane" class="oil-camera-plane">
+          <img id="img-hero" alt="Renaissance Clouds and Five Elements Objects" class="absolute inset-0 w-full h-full object-cover object-[58%_center]" />
+          <canvas id="hero-gl-canvas" class="absolute inset-0 w-full h-full block"></canvas>
+          <canvas class="ambient-motes-canvas" aria-hidden="true"></canvas>
+
+          <!-- 5 Unobstructed Sculpted Object Hitboxes (z-30, 112x112px each, Zero Overlay Occlusion!) -->
+          <div class="desktop-only-overlay absolute inset-0 z-30 pointer-events-none">
+            <button type="button" class="art-pin active" style="left: 61.4%; top: 37.5%; --pin-accent: #E8C693;" data-obj="metal" aria-label="Brass Compass"><span class="art-pin-dot"></span></button>
+            <button type="button" class="art-pin" style="left: 75.8%; top: 34.5%; --pin-accent: #7AC4A5;" data-obj="wood" aria-label="Jade Gourd and Pine"><span class="art-pin-dot"></span></button>
+            <button type="button" class="art-pin" style="left: 68.4%; top: 53.5%; --pin-accent: #EBB85E;" data-obj="earth" aria-label="Citrine Crystal"><span class="art-pin-dot"></span></button>
+            <button type="button" class="art-pin" style="left: 57.8%; top: 65.5%; --pin-accent: #E87A5D;" data-obj="fire" aria-label="Bronze Censer"><span class="art-pin-dot"></span></button>
+            <button type="button" class="art-pin" style="left: 78.5%; top: 63.5%; --pin-accent: #7DB2F0;" data-obj="water" aria-label="Water Sphere"><span class="art-pin-dot"></span></button>
+          </div>
+        </div>
+
+        <div class="absolute inset-0 pointer-events-none z-10" style="background: linear-gradient(90deg, rgba(8,10,9,0.80) 0%, rgba(8,10,9,0.42) 44%, rgba(8,10,9,0.02) 70%, rgba(8,10,9,0.18) 100%), linear-gradient(180deg, transparent 78%, #0B0D0C 100%);"></div>
+
+        <!-- pointer-events-none on full-width row so right half of canvas is 100% open to hover at all widths! -->
+        <div class="relative z-20 w-wrap w-full my-auto py-10 pointer-events-none">
+          <div data-copy-plane class="space-y-5 pointer-events-auto" style="max-width: min(500px, 46cqw);">
+            <div class="flex items-center gap-3">
+              <span class="inline-block w-6 h-[1px]" style="background: var(--gold);"></span>
+              <span data-i18n="prologueEyebrow" class="eyebrow-text text-[#E8C693]">
+                THE CELESTIAL ARCHIVE OF TIME
+              </span>
+            </div>
+
+            <h1 data-i18n-html="prologueH1" class="hero-h1 f-serif font-normal text-[#FAF6EE] t-balance">
+              <span class="drop-swash">B</span>efore you spoke,<br />
+              time already knew<br />
+              <em class="italic text-[#E8C693]">your shape.</em>
+            </h1>
+
+            <p data-i18n="prologueSub" class="copy-body text-[#E0D7C7] max-w-[44ch] t-pretty">
+              At your first breath, five elemental currents set the hidden rhythm of who you love, how you rise, and when your tide turns. Sweep your light across the canvas—or unseal your birth moment now.
+            </p>
+
+            <div class="pt-1 flex flex-wrap items-center gap-3.5">
+              <a href="#act-breath" data-i18n="prologueExplore" class="qf-btn btn-hero-secondary">
+                Explore the Five Chapters ↓
+              </a>
+              <button type="button" data-intent="general" data-i18n="prologueUnseal" class="jump-to-form qf-btn btn-hero-primary">
+                Unseal My Chart →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative z-20 w-wrap w-full pb-6 flex justify-end pointer-events-none">
+          <div id="obj-card" class="artifact-card-shell w-full max-w-[410px] px-4 py-3 rounded-[4px] pointer-events-auto" style="background: rgba(11, 14, 13, 0.82); backdrop-filter: blur(14px); border: 1px solid rgba(232, 198, 147, 0.36); border-left: 3px solid #E8C693;">
+            <div class="flex items-center justify-between gap-3">
+              <div id="obj-tag" class="eyebrow-text text-[10px] text-[#E8C693]">ILLUMINATED ARTIFACT · METAL</div>
+              <!-- 5 Interactive Elemental Switcher Bars (Also Enables Mobile 390px Tap Switching!) -->
+              <div class="flex items-center gap-1.5" role="tablist" aria-label="Five Elemental Artifacts">
+                <button type="button" data-pick-obj="metal" aria-label="Metal — Brass Compass" class="elem-bar-btn is-active" style="background-color: #E8C693; color: #E8C693;"></button>
+                <button type="button" data-pick-obj="wood" aria-label="Wood — Celadon Hulu" class="elem-bar-btn" style="background-color: #7AC4A5; color: #7AC4A5;"></button>
+                <button type="button" data-pick-obj="earth" aria-label="Earth — Citrine Cluster" class="elem-bar-btn" style="background-color: #EBB85E; color: #EBB85E;"></button>
+                <button type="button" data-pick-obj="fire" aria-label="Fire — Bronze Censer" class="elem-bar-btn" style="background-color: #E87A5D; color: #E87A5D;"></button>
+                <button type="button" data-pick-obj="water" aria-label="Water — Cobalt Sphere" class="elem-bar-btn" style="background-color: #7DB2F0; color: #7DB2F0;"></button>
+              </div>
+            </div>
+            <div id="obj-text-wrap" class="artifact-text-swap">
+              <div id="obj-title" class="f-serif text-[18.5px] leading-snug text-[#FAF5EC] mt-1">Brass Compass — The Sense of Timing</div>
+              <p id="obj-desc" class="text-[12.5px] leading-[1.6] text-[#CFC6B5] mt-0.5">Knows when an era is closing—and which direction holds your next expansion.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           ACT 1 — THE FIRST BREATH (ART LEFT: SCHOLAR · TEXT RIGHT: STARRY ARCHWAY)
+           =================================================================== -->
+      <section id="act-breath" class="relative">
+        <div data-gallery-stage="oil" class="oil-stage-16x9">
+          <div class="oil-stage-media">
+            <div class="oil-camera-plane origin-left-art">
+              <img id="img-act1" alt="Renaissance Stargazer Scholar with Headphones and Laptop" class="w-full h-full object-cover block" />
+              <div class="oil-light-glaze" style="--glaze-x: 34%; --glaze-y: 48%;"></div>
+              <canvas class="ambient-motes-canvas" aria-hidden="true"></canvas>
+            </div>
+            <!-- Right-side starry archway text contrast + smooth top/bottom gallery blend -->
+            <div class="absolute inset-0 pointer-events-none z-10" style="background: linear-gradient(180deg, #0B0D0C 0%, transparent 16%, transparent 84%, #0B0D0C 100%), linear-gradient(270deg, rgba(8,10,12,0.78) 0%, rgba(8,10,12,0.44) 46%, transparent 64%);"></div>
+          </div>
+
+          <div class="oil-stage-copy-overlay z-20">
+            <div class="w-full">
+              <div data-copy-plane class="oil-stage-copy-inner oil-copy-right-arch space-y-4">
+                <div data-i18n="act1Eyebrow" class="eyebrow-text text-[#E8C693]">
+                  THE FIRST BREATH
+                </div>
+                <h2 data-i18n-html="act1H2" class="act-h2 f-serif font-normal text-[#FAF6EE] t-balance" style="text-shadow: 0 4px 24px rgba(0,0,0,0.85);">
+                  <span class="drop-swash">N</span>ot superstition. Your cosmic factory settings.
+                </h2>
+                <p data-i18n="act1Body" class="copy-body text-[#DFD6C6] t-pretty" style="text-shadow: 0 2px 14px rgba(0,0,0,0.9);">
+                  Three millennia ago, Eastern astronomers observed that the solar longitude of your birth year, season, day, and hour leaves a permanent elemental signature—shaping how your energy rises, collides, and compounds over a lifetime.
+                </p>
+                <div class="pt-1">
+                  <button type="button" data-intent="general" data-i18n="act1Cta" class="jump-to-form qf-btn btn-act-gold">
+                    Decode My Birth Timestamp →
+                  </button>
+                </div>
+                <div class="pt-4 mt-2" style="border-top: 1px solid rgba(232, 198, 147, 0.22);">
+                  <div data-i18n="act1ColophonTitle" class="eyebrow-text text-[#E8C693]">
+                    YEAR · SOLAR MONTH · DAY · TRUE SOLAR HOUR
+                  </div>
+                  <p data-i18n="act1ColophonDesc" class="text-[12.5px] leading-[1.6] mt-1" style="color: rgba(250, 246, 238, 0.70);">
+                    Four seasonal coordinates captured in the instant you arrived.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           ACT 2 — THE FIVE CURRENTS
+           =================================================================== -->
+      <section id="act-currents" class="relative">
+        <div data-gallery-stage="oil" id="stage-act2" class="oil-stage-16x9">
+          <div class="oil-stage-media">
+            <!-- Locked Camera Plane: Painting + Tilted iPhone Screen Move in 1:1 Sub-Pixel Sync! -->
+            <div class="oil-camera-plane">
+              <img id="img-act2" alt="Candlelit Library Tome Flying Five Mineral Slabs and Oil Hand Holding iPhone" class="w-full h-full object-cover block" />
+              <div class="oil-light-glaze"></div>
+              <canvas class="ambient-motes-canvas" aria-hidden="true"></canvas>
+
+              <!-- Interactive Painted iPhone Screen with Glass Sheen & Live Scroll-Animated Element Bars -->
+              <button type="button" data-intent="elements" aria-label="Create My Element Card"
+                class="jump-to-form phone-screen-btn prop-foil-sheen flex absolute z-30 flex-col justify-between text-left cursor-pointer transition-transform duration-200 hover:scale-[1.035]"
+                style="left: 74.45%; top: 47.3%; width: 8.3%; height: 33.2%; transform: translate(-50%, -50%) rotate(-13.0deg); padding: 0.65% 0.6%; color: #241F19; background: transparent; border: none;">
+                <div class="w-full">
+                  <div class="desktop-only-block f-mono uppercase tracking-[0.08em] opacity-70 leading-none" style="font-size: clamp(5.5px, 0.54cqw, 7.5px);">QIFORM</div>
+                  <div data-i18n="phoneArchetype" class="f-serif font-semibold leading-tight mt-0.5" style="font-size: clamp(6.5px, 1.12cqw, 15px);">Yin Wood</div>
+                  <div data-i18n="phoneSubtitle" class="desktop-only-block f-serif italic leading-tight opacity-85" style="font-size: clamp(7px, 0.78cqw, 10.5px);">Adaptive Vine</div>
+                </div>
+                <div class="w-full space-y-1 my-auto py-0.5">
+                  <div class="desktop-only-overlay justify-between f-mono leading-none" style="font-size: clamp(5.5px, 0.50cqw, 7px);"><span data-i18n="phoneFire">FIRE</span><span>42%</span></div>
+                  <div class="w-full h-[2.5px] bg-black/15"><div data-bar-target="42%" class="phone-bar-fill h-full bg-[#B53F2A]" style="width:0%"></div></div>
+                  <div class="desktop-only-overlay justify-between f-mono leading-none" style="font-size: clamp(5.5px, 0.50cqw, 7px);"><span data-i18n="phoneWood">WOOD</span><span>28%</span></div>
+                  <div class="w-full h-[2.5px] bg-black/15"><div data-bar-target="28%" class="phone-bar-fill h-full bg-[#2D644F]" style="width:0%"></div></div>
+                  <div class="desktop-only-overlay justify-between f-mono leading-none" style="font-size: clamp(5.5px, 0.50cqw, 7px);"><span data-i18n="phoneWater">WATER</span><span>6%</span></div>
+                  <div class="w-full h-[2.5px] bg-black/15"><div data-bar-target="6%" class="phone-bar-fill h-full bg-[#23498C]" style="width:0%"></div></div>
+                </div>
+                <div class="phone-cta-bar w-full py-0.5 text-center f-mono uppercase tracking-[0.04em] leading-tight" style="font-size: clamp(4.8px, 0.52cqw, 7px);">
+                  <span data-i18n="phoneCtaDesktop" class="desktop-only-block">Create Card →</span>
+                  <span data-i18n="phoneCtaMobile" class="mobile-only-stack">CARD →</span>
+                </div>
+              </button>
+            </div>
+
+            <div class="absolute inset-0 pointer-events-none z-10" style="background: linear-gradient(90deg, rgba(10,9,7,0.84) 0%, rgba(10,9,7,0.44) 34%, transparent 52%), linear-gradient(180deg, #0B0D0C 0%, transparent 16%, transparent 84%, #0B0D0C 100%);"></div>
+          </div>
+
+          <div class="oil-stage-copy-overlay z-20">
+            <div class="w-full">
+              <div data-copy-plane class="oil-stage-copy-inner oil-copy-left-arch space-y-3.5">
+                <div data-i18n="act2Eyebrow" class="eyebrow-text text-[#E8C693]">
+                  THE FIVE CURRENTS
+                </div>
+                <h2 data-i18n-html="act2H2" class="act-h2 f-serif font-normal text-[#FAF6EE] t-balance" style="text-shadow: 0 4px 24px rgba(0,0,0,0.88);">
+                  <span class="drop-swash">W</span>ood, Fire, Earth, Metal, Water.
+                </h2>
+                <p data-i18n="act2Body" class="copy-body text-[#E2D9C8] t-pretty" style="text-shadow: 0 2px 14px rgba(0,0,0,0.92);">
+                  Nobody is born in 20% equal symmetry. Most of us run hot in one element and starved in another. Instantly generate your shareable story card—plus the colors, textures, and space objects that restore your calm.
+                </p>
+                <div class="pt-1">
+                  <button type="button" data-intent="elements" data-i18n="act2Cta" class="jump-to-form qf-btn btn-act-gold">
+                    Create My Element Card →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           ACT 3 — TIDES OF FORTUNE (WEALTH MUSE + CAREER VALLEY BILLBOARD)
+           =================================================================== -->
+      <section id="act-fortune" class="relative">
+
+        <!-- 3A: Wealth Muse (ART LEFT: CAMELLIA MUSE & BLACK CARD · TEXT RIGHT: DARK UMBER) -->
+        <div data-gallery-stage="oil" class="oil-stage-16x9">
+          <div class="oil-stage-media">
+            <div class="oil-camera-plane origin-left-art">
+              <img id="img-act3a" alt="Camellia Crowned Renaissance Muse Holding Black Metal Card with Floating Coins" class="w-full h-full object-cover block" />
+              <div class="oil-light-glaze" style="--glaze-x: 36%; --glaze-y: 48%;"></div>
+              <canvas class="ambient-motes-canvas" aria-hidden="true"></canvas>
+
+              <button type="button" data-intent="wealth" aria-label="Tap Black Card to Trace Wealth Tide"
+                class="jump-to-form card-hotspot-btn prop-foil-sheen flex absolute z-30 flex-col justify-between text-left px-2 py-1.5 cursor-pointer group"
+                style="left: 38.8%; top: 63.1%; width: 8.2%; height: 10.2%; transform: translate(-50%, -50%) rotate(-5.2deg); border-color: rgba(232, 198, 147, 0.34);">
+                <div class="desktop-only-overlay w-full items-center justify-between f-serif tracking-[0.16em] text-[#E8C693]/90 leading-none" style="font-size: clamp(5.8px, 0.60cqw, 8.2px);">
+                  <span>QIFORM</span><span>✦</span>
+                </div>
+                <div class="desktop-only-block w-full h-[1px]" style="background: rgba(232, 198, 147, 0.26);"></div>
+                <span data-i18n="cardWealthTag" class="f-mono uppercase tracking-[0.08em] text-[#FCE2B1] group-hover:text-white leading-none my-auto" style="font-size: clamp(5.5px, 0.64cqw, 9px);">
+                  WEALTH ↗
+                </span>
+              </button>
+            </div>
+
+            <div class="absolute inset-0 pointer-events-none z-10" style="background: linear-gradient(270deg, rgba(12,10,8,0.82) 0%, rgba(12,10,8,0.38) 42%, transparent 60%), linear-gradient(180deg, #0B0D0C 0%, transparent 16%, transparent 84%, #0B0D0C 100%);"></div>
+          </div>
+
+          <div class="oil-stage-copy-overlay z-20">
+            <div class="w-full">
+              <div data-copy-plane class="oil-stage-copy-inner oil-copy-right-umber space-y-4">
+                <div data-i18n="act3aEyebrow" class="eyebrow-text text-[#E8C693]">
+                  TIDES OF FORTUNE · WEALTH
+                </div>
+                <h2 data-i18n-html="act3aH2" class="act-h2 f-serif font-normal text-[#FAF6EE] t-balance" style="text-shadow: 0 4px 24px rgba(0,0,0,0.88);">
+                  <span class="drop-swash">H</span>ow abundance finds you—and where it quietly leaks.
+                </h2>
+                <p data-i18n="act3aBody" class="copy-body text-[#E0D7C6] t-pretty" style="text-shadow: 0 2px 14px rgba(0,0,0,0.9);">
+                  Some charts build wealth through steady asset ownership; others thrive on catalytic creative ventures or strategic alliances. Stop copying someone else’s financial rhythm and read your own.
+                </p>
+                <div class="pt-1">
+                  <button type="button" data-intent="wealth" data-i18n="act3aCta" class="jump-to-form qf-btn btn-act-gold">
+                    Trace My Wealth Tide →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3B: Career Valley Billboard -->
+        <div data-gallery-stage="oil" class="oil-stage-16x9">
+          <div class="oil-stage-media">
+            <div class="oil-camera-plane">
+              <img id="img-act3b" alt="Pastoral Mountain Crossroads Oil Painting with Modern Black Billboard" class="w-full h-full object-cover block" />
+              <div class="oil-light-glaze"></div>
+              <canvas class="ambient-motes-canvas" aria-hidden="true"></canvas>
+
+              <button type="button" data-intent="career" aria-label="Time to Leap — Locate Your Career Turning Point"
+                class="jump-to-form billboard-hotspot-btn prop-foil-sheen flex absolute z-30 flex-col justify-between text-left cursor-pointer group"
+                style="left: 71.2%; top: 37.4%; width: 22.4%; height: 18.4%; transform: translate(-50%, -50%) perspective(720px) rotateY(-15deg) skewY(-6.8deg); padding: 0.9% 1.4%; background: transparent; border: none;">
+                <div class="desktop-only-overlay w-full items-center justify-between f-mono uppercase tracking-[0.10em] text-[#E8C693]/85 pb-1" style="font-size: clamp(6px, 0.64cqw, 8.5px); border-bottom: 1px solid rgba(232,198,147,0.24);">
+                  <span data-i18n="monolithTopLeft">UPCOMING CHAPTER</span>
+                  <span data-i18n="monolithTopRight">SOLAR TRANSIT</span>
+                </div>
+                <div class="my-auto py-0.5">
+                  <div class="billboard-main-text f-serif tracking-tight">
+                    <span data-i18n="monolithMain">TIME TO LEAP</span> <span class="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
+                  </div>
+                </div>
+                <div class="desktop-only-overlay w-full items-center justify-between f-mono uppercase tracking-[0.08em] text-[#CBC2B0] group-hover:text-white pt-1" style="font-size: clamp(5.8px, 0.58cqw, 8px); border-top: 1px solid rgba(246,241,231,0.14);">
+                  <span data-i18n="monolithBotLeft">Click signpost to locate your year</span>
+                  <span data-i18n="monolithBotRight" class="text-[#E8C693]">UNSEAL ↗</span>
+                </div>
+              </button>
+            </div>
+
+            <div class="absolute inset-0 pointer-events-none z-10" style="background: linear-gradient(90deg, rgba(9,11,10,0.84) 0%, rgba(9,11,10,0.42) 42%, transparent 60%), linear-gradient(180deg, #0B0D0C 0%, transparent 16%, transparent 84%, #080909 100%);"></div>
+          </div>
+
+          <div class="oil-stage-copy-overlay z-20">
+            <div class="w-full">
+              <div data-copy-plane class="oil-stage-copy-inner oil-copy-left-valley space-y-4">
+                <div data-i18n="act3bEyebrow" class="eyebrow-text text-[#FCE0AF]">
+                  TIDES OF FORTUNE · CAREER TIMING
+                </div>
+                <h2 data-i18n-html="act3bH2" class="act-h2 f-serif font-normal text-[#FAF6EE] t-balance" style="text-shadow: 0 4px 24px rgba(0,0,0,0.9);">
+                  Know the season to build quietly—and the year to <em class="italic text-[#FCE0AF]">leap.</em>
+                </h2>
+                <p data-i18n="act3bBody" class="copy-body text-[#E4DDD0] t-pretty" style="text-shadow: 0 2px 14px rgba(0,0,0,0.92);">
+                  Effort matters, but seasonal wind decides how far it carries. Map your multi-year career chapters so you stop forcing closed doors and recognize your true pivot window.
+                </p>
+                <div class="pt-1">
+                  <button type="button" data-intent="career" data-i18n="act3bCta" class="jump-to-form qf-btn btn-act-gold">
+                    Time to Leap — Locate My Year →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ===================================================================
+           ACT 4 — GRAVITY & PULSE (COPPERPLATE DIPTYCH)
+           =================================================================== -->
+      <section id="act-gravity" class="act-pad-top relative" style="background: #080909; color: #F4F1EA;">
+        <div class="w-wrap space-y-8">
+
+          <div class="flex-head-row pb-4" style="border-bottom: 1px solid rgba(244,241,234,0.16);">
+            <div>
+              <div data-i18n="act4Eyebrow" class="eyebrow-text text-[#BDB7AC] mb-1.5">
+                GRAVITY &amp; PULSE · COPPERPLATE ENGRAVING DIPTYCH
+              </div>
+              <h2 data-i18n="act4H2" class="act-h2 f-serif font-normal text-[#FAF8F5] t-balance">
+                Who pulls your heart into orbit—and what restores your daily pulse.
+              </h2>
+            </div>
+          </div>
+
+          <div data-gallery-stage="etching" class="relative w-full aspect-[16/9] overflow-hidden" style="border: 1px solid rgba(244,241,234,0.20);">
+            <div class="oil-camera-plane">
+              <img id="img-act4" alt="Renaissance Copperplate Engraving Diptych of Orbital Love and Seasonal Tides" class="w-full h-full object-cover block" />
+              <div class="oil-light-glaze" style="mix-blend-mode: overlay; opacity: 0.55;"></div>
+            </div>
+            <div data-i18n="act4BadgeLeft" class="desktop-only-overlay absolute z-20 top-4 left-4 px-2.5 py-1 text-[10.5px] f-mono font-medium" style="background: #F4F1EA; color: #080909;">
+              ELEMENTAL RESONANCE ♥
+            </div>
+            <div data-i18n="act4BadgeRight" class="desktop-only-overlay absolute z-20 top-4 right-4 px-2.5 py-1 text-[10.5px] f-mono font-medium" style="border: 1px solid #90D6B8; color: #90D6B8; background: rgba(8,9,9,0.88);">
+              ⚡ 18% · RECHARGE WITH WATER
+            </div>
+          </div>
+
+          <div class="diptych-grid pt-2 pb-6">
+            <div class="p-6 flex flex-col justify-between space-y-5 rounded-[4px]" style="background: #0D0F0F; border: 1px solid rgba(244,241,234,0.16);">
+              <div class="space-y-2.5">
+                <div data-i18n="act4LoveTag" class="eyebrow-text text-[#BDB7AC]">LEFT PLATE · RELATIONAL GRAVITY</div>
+                <h3 data-i18n="act4LoveTitle" class="act-h3 f-serif text-[#FAF8F5]">Love &amp; Magnetic Chemistry</h3>
+                <p data-i18n="act4LoveBody" class="copy-body text-[#C5C0B6]">
+                  Discover why certain personalities pull you into immediate orbit, how you self-protect under emotional tension, and which partner elements nourish lasting calm instead of friction.
+                </p>
+              </div>
+              <button type="button" data-intent="love" data-i18n="act4LoveCta" class="jump-to-form qf-btn btn-engraving">
+                Decode My Love Gravity →
+              </button>
+            </div>
+
+            <div class="p-6 flex flex-col justify-between space-y-5 rounded-[4px]" style="background: #0D0F0F; border: 1px solid rgba(244,241,234,0.16);">
+              <div class="space-y-2.5">
+                <div data-i18n="act4VitTag" class="eyebrow-text text-[#90D6B8]">RIGHT PLATE · SEASONAL TIDES</div>
+                <h3 data-i18n="act4VitTitle" class="act-h3 f-serif text-[#FAF8F5]">Vitality &amp; Daily Energy Rhythm</h3>
+                <p data-i18n="act4VitBody" class="copy-body text-[#C5C0B6]">
+                  Why do you sprint brilliantly for weeks and suddenly hit exhaustion? Spot your earliest burnout signals and learn the sleep, spatial, and seasonal habits that refill your tank.
+                </p>
+              </div>
+              <button type="button" data-intent="vitality" data-i18n="act4VitCta" class="jump-to-form qf-btn btn-engraving">
+                Find My Recharge Rhythm →
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="pt-10 pb-4 flex justify-center" style="background: linear-gradient(180deg, #080909 0%, #0B0D0C 100%);">
+          <span class="block w-16 h-[1px]" style="background: rgba(232, 198, 147, 0.35);"></span>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           ACT 5 / FINALE — YOUR IMPRINT: UNIFIED DARK MUSEUM CANDLELIT SANCTUARY
+           =================================================================== -->
+      <section id="act-imprint" class="act-pad-top relative overflow-hidden" style="background: #0B0D0C; color: #FAF6EE;">
+        <img id="img-botanical-bg" alt="Dark Renaissance Camellia, Pine and Scholar's Rock Oil Painting" class="absolute inset-0 w-full h-full object-cover object-center opacity-55 pointer-events-none select-none" />
+        <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 72% 66% at 50% 46%, rgba(11,13,12,0.56) 0%, rgba(11,13,12,0.88) 76%, #0B0D0C 100%), linear-gradient(180deg, #0B0D0C 0%, rgba(11,13,12,0.34) 18%, rgba(11,13,12,0.48) 82%, #090B0A 100%);"></div>
+
+        <div class="relative z-10 w-wrap imprint-wrap two-col-form">
+
+          <div class="space-y-5">
+            <div class="flex items-center gap-3">
+              <span class="inline-block w-5 h-[1px]" style="background: var(--gold);"></span>
+              <span data-i18n="act5Eyebrow" class="eyebrow-text text-[#E8C693]">
+                YOUR IMPRINT · PERSONAL CALIBRATION
+              </span>
+            </div>
+            <h2 data-i18n-html="act5H2" class="act-h2 f-serif font-normal text-[#FAF6EE] t-balance" style="text-shadow: 0 4px 24px rgba(0,0,0,0.85);">
+              <span class="drop-swash">U</span>nseal the chart written at your birth.
+            </h2>
+            <p data-i18n="act5Body" class="copy-body t-pretty max-w-[44ch] text-[#CFC7B8]">
+              Enter your birth date, time, and city. Your complimentary preview reveals your Core Element archetype, shareable story card, and elemental proportions immediately—with the optional complete 2,500-word monograph &amp; PDF available for a single $19 unlock (zero subscriptions, ever).
+            </p>
+
+            <div class="p-3.5 flex items-center gap-4 max-w-[430px] rounded-[4px]" style="background: rgba(16, 19, 18, 0.78); backdrop-filter: blur(10px); border: 1px solid rgba(232, 198, 147, 0.22);">
+              <img id="img-botanical-mini" alt="Camellia Oil Detail" class="w-[74px] h-[56px] object-cover shrink-0 rounded-[2px]" style="border: 1px solid rgba(232, 198, 147, 0.35);" />
+              <div class="text-[12.5px] leading-[1.6] text-[#C4BCAD]">
+                <strong data-i18n="act5BoxTitle" class="text-[#FAF6EE] font-medium">Instant Archive &amp; PDF Dispatch</strong><br/>
+                <span data-i18n="act5BoxBody">No account setup needed. Free preview renders in 60 seconds; full editions remain permanently in your passwordless space.</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="form-card-box" class="form-card-pad transition-all duration-300 rounded-[6px]" style="background: rgba(17, 20, 19, 0.86); backdrop-filter: blur(16px); border: 1px solid rgba(232, 198, 147, 0.24); box-shadow: 0 28px 72px rgba(0, 0, 0, 0.65);">
+            <div id="intent-banner" class="mb-5 px-3.5 py-2.5 text-[11.5px] leading-[1.5] f-mono tracking-[0.06em] rounded-[4px]" style="background: rgba(232, 198, 147, 0.08); border: 1px solid rgba(232, 198, 147, 0.18); border-left: 2.5px solid #E8C693; color: #EFE7D6;">
+              ✦ READY TO UNSEAL: COMPLETE FIVE-ELEMENT &amp; LIFE BLUEPRINT
+            </div>
+
+            <div class="flex items-baseline justify-between gap-2 pb-3 mb-5" style="border-bottom: 1px solid rgba(232, 198, 147, 0.22);">
+              <span data-i18n="formTitle" class="act-h3 f-serif text-[#FAF6EE]">Enter Your Birth Moment</span>
+              <span data-i18n="formMeta" class="eyebrow-text text-[10px] text-[#9A9284] shrink-0">60S · NO SIGN-UP</span>
+            </div>
+
+            <form id="imprint-form" novalidate class="space-y-5">
+              <div>
+                <div class="flex justify-between mb-1.5">
+                  <label for="f-name" data-i18n="formNameLabel" class="eyebrow-text text-[#C9BFA9]">First Name</label>
+                  <span data-i18n="formOpt" class="eyebrow-text text-[10px] text-[#9A9284]">OPTIONAL</span>
+                </div>
+                <input id="f-name" type="text" maxlength="40" data-i18n-ph="formNamePh" placeholder="e.g. Maya" class="ledger-field" />
+              </div>
+
+              <div>
+                <label class="block eyebrow-text mb-1.5 text-[#C9BFA9]">
+                  <span data-i18n="formDateLabel">Birth Date</span> <span class="text-[#E8C693]">*</span>
+                </label>
+                <div class="date-row">
+                  <select id="f-month" aria-label="Birth Month" class="ledger-field cursor-pointer">
+                    <option value="">Month</option>
+                    <option value="1">Jan</option><option value="2">Feb</option><option value="3">Mar</option>
+                    <option value="4">Apr</option><option value="5">May</option><option value="6">Jun</option>
+                    <option value="7">Jul</option><option value="8">Aug</option><option value="9">Sep</option>
+                    <option value="10">Oct</option><option value="11">Nov</option><option value="12">Dec</option>
+                  </select>
+                  <input id="f-day" type="number" min="1" max="31" data-i18n-ph="formDayPh" placeholder="DD" class="ledger-field text-center f-mono" />
+                  <input id="f-year" type="number" min="1920" max="2026" data-i18n-ph="formYearPh" placeholder="YYYY" class="ledger-field text-center f-mono" />
+                </div>
+                <p id="err-date" class="hidden text-[12px] leading-[1.5] mt-1.5 text-[#F0A69A]"></p>
+              </div>
+
+              <div>
+                <div class="flex items-baseline justify-between gap-2 mb-1.5">
+                  <label class="eyebrow-text text-[#C9BFA9]">
+                    <span data-i18n="formTimeLabel">Birth Time</span> <span id="time-star" class="text-[#E8C693]">*</span>
+                  </label>
+                  <span id="pillar-mode" class="eyebrow-text text-[10px] text-[#9A9284]">FULL SOLAR PRECISION</span>
+                </div>
+
+                <div id="time-inputs" class="time-row transition-opacity duration-200">
+                  <select id="f-hour" class="ledger-field f-mono cursor-pointer">
+                    <option id="opt-hour-ph" value="">HH</option>
+                    <option value="1">01</option><option value="2">02</option><option value="3">03</option>
+                    <option value="4">04</option><option value="5">05</option><option value="6">06</option>
+                    <option value="7">07</option><option value="8">08</option><option value="9">09</option>
+                    <option value="10">10</option><option value="11">11</option><option value="12">12</option>
+                  </select>
+                  <select id="f-minute" class="ledger-field f-mono cursor-pointer">
+                    <option id="opt-min-ph" value="">MM</option>
+                    <option value="00">00</option><option value="15">15</option><option value="30">30</option><option value="45">45</option>
+                  </select>
+                  <div class="grid grid-cols-2 h-[44px] p-0.5 rounded-[4px]" style="background: #111413; border: 1px solid rgba(232, 198, 147, 0.22);">
+                    <button type="button" data-ampm="AM" data-i18n="formAm" class="ampm-btn is-active f-mono text-[11.5px]">AM</button>
+                    <button type="button" data-ampm="PM" data-i18n="formPm" class="ampm-btn f-mono text-[11.5px]">PM</button>
+                  </div>
+                </div>
+
+                <label class="mt-3 inline-flex items-center gap-2.5 cursor-pointer select-none">
+                  <input id="f-unknown" type="checkbox" class="w-4 h-4 accent-[#E8C693] cursor-pointer rounded-[3px]" />
+                  <span data-i18n="formUnknown" class="text-[13px] leading-[1.55] text-[#C7BFB1]">Exact birth time unknown (85%+ core elemental fidelity)</span>
+                </label>
+                <p id="err-time" class="hidden text-[12px] leading-[1.5] mt-1.5 text-[#F0A69A]"></p>
+              </div>
+
+              <div class="relative">
+                <label for="f-city" class="block eyebrow-text mb-1.5 text-[#C9BFA9]">
+                  <span data-i18n="formCityLabel">Birth City (True Solar Longitude)</span> <span class="text-[#E8C693]">*</span>
+                </label>
+                <input id="f-city" type="text" autocomplete="off" data-i18n-ph="formCityPh" placeholder="e.g. Los Angeles, New York, London, Vancouver" class="ledger-field" />
+                <div id="city-dd" class="hidden absolute left-0 right-0 mt-1 z-20 max-h-[190px] overflow-y-auto rounded-[4px]" style="background: #151816; border: 1px solid rgba(232, 198, 147, 0.34); box-shadow: 0 18px 42px rgba(0,0,0,0.72);"></div>
+                <div id="solar-note" class="hidden mt-1.5 text-[11.5px] leading-[1.5] f-mono text-[#E8C693]"></div>
+                <p id="err-city" class="hidden text-[12px] leading-[1.5] mt-1.5 text-[#F0A69A]"></p>
+              </div>
+
+              <div class="pt-2 space-y-3">
+                <button type="submit" data-i18n="formSubmit" class="qf-btn btn-imprint-submit">
+                  Unseal My Free Chart →
+                </button>
+                <div id="submit-toast" class="hidden p-3.5 text-[12.5px] leading-[1.65] rounded-[4px]" style="background: rgba(232, 198, 147, 0.10); border: 1px solid rgba(232, 198, 147, 0.24); border-left: 2.5px solid #E8C693; color: #FAF6EE;"></div>
+              </div>
+            </form>
+          </div>
+
+        </div>
+
+        <footer class="relative z-10" style="background: #090B0A; border-top: 1px solid rgba(232, 198, 147, 0.14);">
+          <div class="w-wrap py-8 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span class="f-serif tracking-[0.24em] text-[15px] text-[#FAF6EE]">QIFORM</span>
+              <div class="flex flex-wrap gap-5 text-[11.5px] eyebrow-text text-[#B8B0A1]">
+                <span data-i18n="footerPrivacy" class="hover:text-[#E8C693] transition cursor-pointer">Privacy</span>
+                <span data-i18n="footerTerms" class="hover:text-[#E8C693] transition cursor-pointer">Terms</span>
+                <span data-i18n="footerRefund" class="hover:text-[#E8C693] transition cursor-pointer">Refund Policy</span>
+                <span data-i18n="footerDisclaimer" class="hover:text-[#E8C693] transition cursor-pointer">Disclaimer</span>
+              </div>
+            </div>
+            <p data-i18n="footerLegal" class="text-[12px] leading-[1.72] text-[#8F887B]">
+              For self-reflection, cultural appreciation, and entertainment purposes only. QIFORM offers modern interpretations rooted in traditional Eastern Five Elements philosophy and does not provide medical, psychological, financial, or legal advice.
+            </p>
+          </div>
+        </footer>
+      </section>
+
+    </div>
+  </div>
+
+  <script>
+    // All 6 Authentic Museum Oil & Copperplate Artwork Data URIs
+    const URI_HERO = "assets/hero.jpg";
+    const URI_ACT1 = "assets/act1.jpg";
+    const URI_ACT2 = "assets/act2.jpg";
+    const URI_ACT3A = "assets/act3a.jpg";
+    const URI_ACT3B = "assets/act3b.jpg";
+    const URI_ACT4 = "assets/act4.jpg";
+    const URI_BOT_MINI = "assets/botanical.jpg";
+
+    document.getElementById('img-hero').src = URI_HERO;
+    document.getElementById('img-act1').src = URI_ACT1;
+    document.getElementById('img-act2').src = URI_ACT2;
+    document.getElementById('img-act3a').src = URI_ACT3A;
+    document.getElementById('img-act3b').src = URI_ACT3B;
+    document.getElementById('img-act4').src = URI_ACT4;
+    document.getElementById('img-botanical-bg').src = URI_BOT_MINI;
+    document.getElementById('img-botanical-mini').src = URI_BOT_MINI;
+
+    // =========================================================================
+    // 1. TOP 5 OVERSEAS LANGUAGES I18N DICTIONARY & LINE-HEIGHT CALIBRATION
+    //    (EN · JA 日本語 · ZH-Hant 繁體中文 · ES Español · FR Français)
+    // =========================================================================
+    const ARTIFACT_UVS = {
+      metal: [0.614, 0.625],
+      wood:  [0.758, 0.655],
+      earth: [0.684, 0.465],
+      fire:  [0.578, 0.345],
+      water: [0.785, 0.365]
+    };
+
+    const I18N = {
+      en: {
+        shortCode: 'EN',
+        htmlLang: 'en',
+        lhBadge: '排版校准: EN · H1行高 1.04 · H2 1.13 · 正文 1.68',
+        pageTitle: 'QIFORM — Before You Spoke, Time Already Knew Your Shape',
+        headerCta: 'Unseal My Chart',
+        railAwakening: 'Awakening',
+        railBreath: 'The First Breath',
+        railCurrents: 'Five Currents',
+        railFortune: 'Tides of Fortune',
+        railGravity: 'Gravity & Pulse',
+        railImprint: 'Your Imprint',
+        prologueEyebrow: 'THE CELESTIAL ARCHIVE OF TIME',
+        prologueH1: '<span class="drop-swash">B</span>efore you spoke,<br />time already knew<br /><em class="italic text-[#E8C693]">your shape.</em>',
+        prologueSub: 'At your first breath, five elemental currents set the hidden rhythm of who you love, how you rise, and when your tide turns. Sweep your light across the canvas—or unseal your birth moment now.',
+        prologueExplore: 'Explore the Five Chapters ↓',
+        prologueUnseal: 'Unseal My Chart →',
+        artifacts: {
+          metal: { tag: 'ILLUMINATED ARTIFACT · METAL', title: 'Brass Compass — The Sense of Timing', desc: 'Knows when an era is closing—and which direction holds your next expansion.' },
+          wood:  { tag: 'ILLUMINATED ARTIFACT · WOOD',  title: 'Celadon Hulu & Pine — Upward Vitality', desc: 'Quiet renewal, creative branching, and steady long-arc growth.' },
+          earth: { tag: 'ILLUMINATED ARTIFACT · EARTH', title: 'Raw Citrine Cluster — Grounded Abundance', desc: 'The gravity that holds wealth, trust, and calm center under pressure.' },
+          fire:  { tag: 'ILLUMINATED ARTIFACT · FIRE',  title: 'Bronze Ember Censer — Magnetism & Spark', desc: 'Radiant presence and passion—paired with the wisdom not to burn out.' },
+          water: { tag: 'ILLUMINATED ARTIFACT · WATER', title: 'Cobalt Glass Sphere — Deep Intuition', desc: 'Stillness beneath noise, emotional depth, and fluid strategic clarity.' }
+        },
+        act1Eyebrow: 'THE FIRST BREATH',
+        act1H2: '<span class="drop-swash">N</span>ot superstition. Your cosmic factory settings.',
+        act1Body: 'Three millennia ago, Eastern astronomers observed that the solar longitude of your birth year, season, day, and hour leaves a permanent elemental signature—shaping how your energy rises, collides, and compounds over a lifetime.',
+        act1Cta: 'Decode My Birth Timestamp →',
+        act1ColophonTitle: 'YEAR · SOLAR MONTH · DAY · TRUE SOLAR HOUR',
+        act1ColophonDesc: 'Four seasonal coordinates captured in the instant you arrived.',
+        act2Eyebrow: 'THE FIVE CURRENTS',
+        act2H2: '<span class="drop-swash">W</span>ood, Fire, Earth, Metal, Water.',
+        act2Body: 'Nobody is born in 20% equal symmetry. Most of us run hot in one element and starved in another. Instantly generate your shareable story card—plus the colors, textures, and space objects that restore your calm.',
+        act2Cta: 'Create My Element Card →',
+        phoneArchetype: 'Yin Wood',
+        phoneSubtitle: 'Adaptive Vine',
+        phoneFire: 'FIRE', phoneWood: 'WOOD', phoneWater: 'WATER',
+        phoneCtaDesktop: 'Create Card →', phoneCtaMobile: 'CARD →',
+        act3aEyebrow: 'TIDES OF FORTUNE · WEALTH',
+        act3aH2: '<span class="drop-swash">H</span>ow abundance finds you—and where it quietly leaks.',
+        act3aBody: 'Some charts build wealth through steady asset ownership; others thrive on catalytic creative ventures or strategic alliances. Stop copying someone else’s financial rhythm and read your own.',
+        act3aCta: 'Trace My Wealth Tide →',
+        cardWealthTag: 'WEALTH ↗',
+        act3bEyebrow: 'TIDES OF FORTUNE · CAREER TIMING',
+        act3bH2: 'Know the season to build quietly—and the year to <em class="italic text-[#FCE0AF]">leap.</em>',
+        act3bBody: 'Effort matters, but seasonal wind decides how far it carries. Map your multi-year career chapters so you stop forcing closed doors and recognize your true pivot window.',
+        act3bCta: 'Time to Leap — Locate My Year →',
+        monolithTopLeft: 'UPCOMING CHAPTER', monolithTopRight: 'SOLAR TRANSIT',
+        monolithMain: 'TIME TO LEAP',
+        monolithBotLeft: 'Click signpost to locate your year', monolithBotRight: 'UNSEAL ↗',
+        act4Eyebrow: 'GRAVITY & PULSE · COPPERPLATE ENGRAVING DIPTYCH',
+        act4H2: 'Who pulls your heart into orbit—and what restores your daily pulse.',
+        act4BadgeLeft: 'ELEMENTAL RESONANCE ♥',
+        act4BadgeRight: '⚡ 18% · RECHARGE WITH WATER',
+        act4LoveTag: 'LEFT PLATE · RELATIONAL GRAVITY',
+        act4LoveTitle: 'Love & Magnetic Chemistry',
+        act4LoveBody: 'Discover why certain personalities pull you into immediate orbit, how you self-protect under emotional tension, and which partner elements nourish lasting calm instead of friction.',
+        act4LoveCta: 'Decode My Love Gravity →',
+        act4VitTag: 'RIGHT PLATE · SEASONAL TIDES',
+        act4VitTitle: 'Vitality & Daily Energy Rhythm',
+        act4VitBody: 'Why do you sprint brilliantly for weeks and suddenly hit exhaustion? Spot your earliest burnout signals and learn the sleep, spatial, and seasonal habits that refill your tank.',
+        act4VitCta: 'Find My Recharge Rhythm →',
+        act5Eyebrow: 'YOUR IMPRINT · PERSONAL CALIBRATION',
+        act5H2: '<span class="drop-swash">U</span>nseal the chart written at your birth.',
+        act5Body: 'Enter your birth date, time, and city. Your complimentary preview reveals your Core Element archetype, shareable story card, and elemental proportions immediately—with the optional complete 2,500-word monograph & PDF available for a single $19 unlock (zero subscriptions, ever).',
+        act5BoxTitle: 'Instant Archive & PDF Dispatch',
+        act5BoxBody: 'No account setup needed. Free preview renders in 60 seconds; full editions remain permanently in your passwordless space.',
+        intents: {
+          general:  '✦ READY TO UNSEAL: COMPLETE FIVE-ELEMENT & LIFE BLUEPRINT',
+          elements: '✦ INTENT LOCKED: GENERATING YOUR FIVE-ELEMENT STORY CARD & SPACE GUIDE',
+          wealth:   '✦ INTENT LOCKED: TRACING YOUR WEALTH FLOW & MONEY BLIND SPOTS',
+          career:   '✦ INTENT LOCKED: LOCATING YOUR UPCOMING CAREER "TIME TO LEAP" WINDOW',
+          love:     '✦ INTENT LOCKED: DECODING YOUR RELATIONAL GRAVITY & PARTNER CHEMISTRY',
+          vitality: '✦ INTENT LOCKED: MAPPING YOUR BURNOUT SIGNALS & DAILY RECHARGE ELEMENT'
+        },
+        formTitle: 'Enter Your Birth Moment',
+        formMeta: '60S · NO SIGN-UP',
+        formNameLabel: 'First Name', formOpt: 'OPTIONAL', formNamePh: 'e.g. Maya',
+        formDateLabel: 'Birth Date',
+        months: ['Month','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+        formDayPh: 'DD', formYearPh: 'YYYY',
+        formTimeLabel: 'Birth Time',
+        modeFull: 'FULL SOLAR PRECISION', modeThree: 'THREE-PILLAR CALIBRATION (85%+)',
+        hourPh: 'HH', minPh: 'MM', formAm: 'AM', formPm: 'PM',
+        formUnknown: 'Exact birth time unknown (85%+ core elemental fidelity)',
+        formCityLabel: 'Birth City (True Solar Longitude)',
+        formCityPh: 'e.g. Los Angeles, New York, London, Vancouver',
+        customCityPrefix: 'Use custom city: ',
+        solarTruePrefix: 'TRUE SOLAR LONGITUDE: ',
+        solarCustomPrefix: 'STANDARD SOLAR CALIBRATION LOCKED: ',
+        formSubmit: 'Unseal My Free Chart →',
+        errDate: 'Please enter a valid calendar birth date (1920–2026).',
+        errTime: 'Please select your birth hour & minute, or check "Exact birth time unknown".',
+        errCity: 'Please select your birth city from the dropdown.',
+        toastTitle: '✦ Calibration Complete',
+        toastBody: 'In the live MVP, this routes immediately into your Complimentary Five-Element Preview, Shareable Story Card, and optional $19 Complete Monograph Unlock.',
+        footerPrivacy: 'Privacy', footerTerms: 'Terms', footerRefund: 'Refund Policy', footerDisclaimer: 'Disclaimer',
+        footerLegal: 'For self-reflection, cultural appreciation, and entertainment purposes only. QIFORM offers modern interpretations rooted in traditional Eastern Five Elements philosophy and does not provide medical, psychological, financial, or legal advice.'
+      },
+
+      ja: {
+        shortCode: 'JA',
+        htmlLang: 'ja',
+        lhBadge: '排版校准: JA · H1行高 1.34 · H2 1.38 · 正文 1.90 (禁假斜体)',
+        pageTitle: 'QIFORM — 言葉を発する前から、時はあなたの輪郭を知っていた',
+        headerCta: '命式をひらく',
+        railAwakening: '目覚め',
+        railBreath: '最初の息吹',
+        railCurrents: '五つの気流',
+        railFortune: '財と転機',
+        railGravity: '引力と律動',
+        railImprint: '生誕の刻印',
+        prologueEyebrow: '時を刻む天象の書庫',
+        prologueH1: '<span class="drop-swash">言</span>葉を発する前から、<br />時はあなたの輪郭を<br /><em class="text-[#E8C693]">知っていた。</em>',
+        prologueSub: '産声の瞬間、五つの気の潮流があなたの愛し方、飛躍の軌跡、そして転機の訪れを静かに刻みました。画布に光をかざすか、今すぐ生誕の刻をひらいてみてください。',
+        prologueExplore: '五つの章を巡る ↓',
+        prologueUnseal: '命式をひらく →',
+        artifacts: {
+          metal: { tag: '照らされた器物 · 金', title: '真鍮の羅針盤 — 転機を嗅ぎ分ける感覚', desc: 'ひとつの章の終わりを察し、次なる飛躍の方角を静かに指し示します。' },
+          wood:  { tag: '照らされた器物 · 木', title: '青磁の瓢箪と松 — 上昇する生命力', desc: '静かな再生、しなやかな創造の広がり、長い歳月をかけて伸びる力。' },
+          earth: { tag: '照らされた器物 · 土', title: '黄水晶の原石 — 揺るぎない豊かさ', desc: '重圧の中でも信頼と実りを引き留め、心の重心を保つ大地のような引力。' },
+          fire:  { tag: '照らされた器物 · 火', title: '青銅の香炉 — 惹きつける熱と輝き', desc: '周囲を照らす存在感と情熱、そして燃え尽きずに灯し続ける知恵。' },
+          water: { tag: '照らされた器物 · 水', title: '瑠璃の水球 — 深い直観と澄明', desc: '喧騒の奥にある静寂、豊かな感受性、そして状況を見通す柔らかな戦略眼。' }
+        },
+        act1Eyebrow: '最初の息吹',
+        act1H2: '<span class="drop-swash">迷</span>信ではない。生まれ持った宇宙の設計図。',
+        act1Body: '三千年前、東洋の天文家たちは、生まれた年・節気・日・時刻の太陽黄経が揺るぎない五気の刻印を残すことを見出しました。それは一生を通じてエネルギーが高まり、響き合い、実を結ぶ軌跡を形づくります。',
+        act1Cta: '生誕の座標を読み解く →',
+        act1ColophonTitle: '年 · 節気の月 · 日 · 真太陽時',
+        act1ColophonDesc: 'あなたがこの世に降り立った瞬間の、四つの季節座標。',
+        act2Eyebrow: '五つの気流',
+        act2H2: '<span class="drop-swash">木</span>、火、土、金、水。',
+        act2Body: '五つの要素を20%ずつ均等に持つ人はいません。誰もが偏りを抱え、それが個性にも疲れにもなります。シェアできる五行カードと、心を整える色彩・質感・空間の処方をすぐに生成します。',
+        act2Cta: '五行カードを作成する →',
+        phoneArchetype: '陰の木',
+        phoneSubtitle: 'しなやかな蔓',
+        phoneFire: '火', phoneWood: '木', phoneWater: '水',
+        phoneCtaDesktop: 'カード作成 →', phoneCtaMobile: '作成 →',
+        act3aEyebrow: '財と転機 · 豊かさの構造',
+        act3aH2: '<span class="drop-swash">豊</span>かさが巡る道筋と、静かに零れ落ちる場所。',
+        act3aBody: '着実な資産形成で実る気質もあれば、創造的な挑戦や良き共創で大きく拓ける気質もあります。他人の成功法則をなぞるのをやめ、あなた固有の財の律動を読み解きましょう。',
+        act3aCta: '財の潮流を読み解く →',
+        cardWealthTag: '財脈 ↗',
+        act3bEyebrow: '財と転機 · 仕事の節目',
+        act3bH2: '静かに根を張る季節と、一気に<em class="text-[#FCE0AF]">飛躍する年</em>を知る。',
+        act3bBody: '努力は不可欠ですが、それをどこまで運ぶかは時代の風が左右します。数年単位のキャリアの節目を俯瞰し、閉じた扉を叩き続ける迷いを手放して、真の転機を見極めましょう。',
+        act3bCta: '飛躍の刻 — 転機の年を特定する →',
+        monolithTopLeft: '次なる章', monolithTopRight: '節気の転機',
+        monolithMain: '飛躍の刻',
+        monolithBotLeft: '道標から転機の年を知る', monolithBotRight: '開封 ↗',
+        act4Eyebrow: '引力と律動 · 銅版画二連作',
+        act4H2: '誰があなたの心を軌道へと惹きつけ、何が日々の活力を満たすのか。',
+        act4BadgeLeft: '五行の共鳴 ♥',
+        act4BadgeRight: '⚡ 18% · 水の気で整える',
+        act4LoveTag: '左版 · 関係性の引力',
+        act4LoveTitle: '愛と惹かれ合う共鳴',
+        act4LoveBody: 'なぜ特定の相手に強く惹かれるのか、心が揺れたとき無意識にどう身を守るのか。消耗ではなく穏やかな調和を育むパートナーの要素を紐解きます。',
+        act4LoveCta: '愛の引力を読み解く →',
+        act4VitTag: '右版 · 季節と気の律動',
+        act4VitTitle: '活力と日々のエネルギー律動',
+        act4VitBody: '数週間は冴え渡って駆け抜けたのに、なぜ急に息切れしてしまうのか。消耗の初期サインを見抜き、睡眠・空間・季節の整え方で本来の活力を取り戻します。',
+        act4VitCta: '私に合う回復のリズムを知る →',
+        act5Eyebrow: '生誕の刻印 · 個人座標の調律',
+        act5H2: '<span class="drop-swash">生</span>まれた瞬間に記された命式をひらく。',
+        act5Body: '生年月日・出生時刻・出生地を入力してください。無料プレビューであなたの中心元素・シェア用カード・五行バランスを即座に表示。さらに詳しい完全版モノグラフ＆PDFは、買い切り$19（月額課金なし）でいつでも解放できます。',
+        act5BoxTitle: '即時アーカイブ＆PDFお届け',
+        act5BoxBody: '会員登録は不要。無料プレビューは60秒で生成され、完全版はパスワード不要の専用空間に永久保存されます。',
+        intents: {
+          general:  '✦ 準備完了：五行エネルギーと人生の設計図をひらく',
+          elements: '✦ 目的を設定：五行シェアカードと調和の空間ガイドを作成',
+          wealth:   '✦ 目的を設定：財の巡りと見落としやすい盲点を読み解く',
+          career:   '✦ 目的を設定：次なるキャリア「飛躍の刻」を特定する',
+          love:     '✦ 目的を設定：恋愛の引力パターンとパートナーとの共鳴を解読',
+          vitality: '✦ 目的を設定：消耗の初期サインと日々の回復元素を特定'
+        },
+        formTitle: '生誕の刻を入力',
+        formMeta: '60秒 · 登録不要',
+        formNameLabel: 'お名前（呼び名）', formOpt: '任意', formNamePh: '例：美咲',
+        formDateLabel: '生年月日',
+        months: ['月','1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
+        formDayPh: '日', formYearPh: '年',
+        formTimeLabel: '出生時刻',
+        modeFull: '真太陽時・完全精度', modeThree: '三柱モード（核心精度85%+）',
+        hourPh: '時', minPh: '分', formAm: '午前', formPm: '午後',
+        formUnknown: '正確な出生時刻が不明（主要五行の85%以上を解析）',
+        formCityLabel: '出生地（真太陽時の経度補正）',
+        formCityPh: '例：東京、大阪、ロサンゼルス、ロンドン',
+        customCityPrefix: '都市を設定：',
+        solarTruePrefix: '真太陽時・経度補正：',
+        solarCustomPrefix: '標準太陽時ロック：',
+        formSubmit: '無料で命式をひらく →',
+        errDate: '有効な生年月日（1920〜2026年）を入力してください。',
+        errTime: '出生時刻（時・分）を選択するか、「正確な出生時刻が不明」にチェックを入れてください。',
+        errCity: '候補リストから出生地を選択してください。',
+        toastTitle: '✦ 座標の調律が完了しました',
+        toastBody: '本番環境ではこのまま無料プレビュー・シェア用五行カード、および買い切り$19の完全版モノグラフ画面へ即座に遷移します。',
+        footerPrivacy: 'プライバシー', footerTerms: '利用規約', footerRefund: '返金ポリシー', footerDisclaimer: '免責事項',
+        footerLegal: '本サービスは自己理解、文化的教養、およびエンターテインメントのみを目的としています。QIFORMは東洋の伝統的な五行哲学に基づく現代的な解釈を提供するものであり、医療・心理・金融・法律上の助言を行うものではありません。'
+      },
+
+      'zh-Hant': {
+        shortCode: '繁中',
+        htmlLang: 'zh-Hant',
+        lhBadge: '排版校准: 繁中 · H1行高 1.30 · H2 1.35 · 正文 1.86 (禁假斜体)',
+        pageTitle: 'QIFORM — 在你開口之前，時間早已銘記你的形狀',
+        headerCta: '啟封我的命盤',
+        railAwakening: '啟幕',
+        railBreath: '初生之息',
+        railCurrents: '五行流轉',
+        railFortune: '財脈與時勢',
+        railGravity: '引力與脈動',
+        railImprint: '生辰印記',
+        prologueEyebrow: '天時與節氣之秘藏',
+        prologueH1: '<span class="drop-swash">在</span>你開口之前，<br />時間早已銘記<br /><em class="text-[#E8C693]">你的形狀。</em>',
+        prologueSub: '初生的一瞬，五股自然氣流已為你定下相愛、崛起與轉折的隱秘節律。輕移燭光細覽畫中器物，或即刻啟封你的生辰座標。',
+        prologueExplore: '漫遊五大篇章 ↓',
+        prologueUnseal: '啟封我的命盤 →',
+        artifacts: {
+          metal: { tag: '光影器物 · 金', title: '黃銅羅盤 — 洞悉時機的直覺', desc: '知曉舊章何時合上，並為你指向下一場舒展的方位。' },
+          wood:  { tag: '光影器物 · 木', title: '青瓷葫蘆與松枝 — 向上生長之氣', desc: '靜謐更迭、創意萌發，以及跨越長周期的穩健生機。' },
+          earth: { tag: '光影器物 · 土', title: '天然黃晶簇 — 沉穩厚載的豐盈', desc: '在風浪之中承載財富、信任與內心定力的厚重引力。' },
+          fire:  { tag: '光影器物 · 火', title: '青銅炭爐 — 熾熱與磁場微光', desc: '自帶光芒的感染力與熱忱，亦藏著不過度燃燒的節制智慧。' },
+          water: { tag: '光影器物 · 水', title: '鈷藍琉璃球 — 深邃直覺與澄明', desc: '喧囂之下的靜水深流、情感洞察與收放自如的策略清醒。' }
+        },
+        act1Eyebrow: '初生之息',
+        act1H2: '<span class="drop-swash">無</span>關迷信，是你與生俱來的節氣出廠設定。',
+        act1Body: '三千年前，東方天文學者發現：人降生之年、節氣之月、當日與真太陽時，會在生命裡烙下恆定的五行印記——決定你的能量如何起伏、交鋒，並在歲月中層層複利。',
+        act1Cta: '解讀我的生辰座標 →',
+        act1ColophonTitle: '流年 · 節氣月令 · 生辰日 · 真太陽時',
+        act1ColophonDesc: '在你降臨人間的那一刻，所凝結的四重季節座標。',
+        act2Eyebrow: '五行流轉',
+        act2H2: '<span class="drop-swash">木</span>、火、土、金、水。',
+        act2Body: '沒有人生來是各佔兩成的完美對稱。我們往往某股能量熾烈，另一股卻長期匱乏。即刻生成你的專屬分享卡，並找到能令身心回穩的色彩、材質與空間擺設。',
+        act2Cta: '生成我的五行能量卡 →',
+        phoneArchetype: '陰木',
+        phoneSubtitle: '柔韌之藤',
+        phoneFire: '火', phoneWood: '木', phoneWater: '水',
+        phoneCtaDesktop: '生成卡片 →', phoneCtaMobile: '卡片 →',
+        act3aEyebrow: '財脈與時勢 · 財富格局',
+        act3aH2: '<span class="drop-swash">豐</span>盈如何向你匯聚，又在何處悄然流失。',
+        act3aBody: '有人擅以長期資產築基，有人則藉創意突破或精準結盟起勢。別再複製他人的致富節奏，先看懂屬於你自己的財富流向。',
+        act3aCta: '探尋我的財富流向 →',
+        cardWealthTag: '財脈 ↗',
+        act3bEyebrow: '財脈與時勢 · 事業節點',
+        act3bH2: '知曉何時沉潛蓄力，亦看準哪一年乘風<em class="text-[#FCE0AF]">躍升。</em>',
+        act3bBody: '努力固然重要，但順應天時的風向決定你能走多遠。俯瞰你未來數年的事業章節，不再硬撞緊閉之門，精準辨識真正屬於你的轉折窗口。',
+        act3bCta: '躍升之時 — 定位我的關鍵年份 →',
+        monolithTopLeft: '下一個章節', monolithTopRight: '節氣流轉',
+        monolithMain: '躍升之時',
+        monolithBotLeft: '點擊石碑定位關鍵年份', monolithBotRight: '啟封 ↗',
+        act4Eyebrow: '引力與脈動 · 銅版畫雙聯作',
+        act4H2: '誰將你的心牽入軌道，又是什麼為你的日常續滿能量。',
+        act4BadgeLeft: '五行共振 ♥',
+        act4BadgeRight: '⚡ 18% · 以水行蓄能',
+        act4LoveTag: '左聯 · 情感引力',
+        act4LoveTitle: '親密關係與磁場契合',
+        act4LoveBody: '看見為何某些特質總能瞬間吸引你、你在情感拉扯時如何自我防衛，以及哪種伴侶五行能帶來長久安寧而非內耗。',
+        act4LoveCta: '解碼我的情感引力 →',
+        act4VitTag: '右聯 · 四季能量節律',
+        act4VitTitle: '精力狀態與生活節律',
+        act4VitBody: '為何你總能高效衝刺數週，卻突然陷入斷電般的倦怠？及早辨識你的耗竭訊號，找回能為身心蓄能的作息、空間與季節習慣。',
+        act4VitCta: '找到我的蓄能節律 →',
+        act5Eyebrow: '生辰印記 · 個人專屬校準',
+        act5H2: '<span class="drop-swash">啟</span>封降生那一刻寫就的命盤。',
+        act5Body: '輸入你的出生日期、時間與城市。免費預覽將即時呈現你的核心五行原型、可分享能量卡與元素比例；完整版 2,500 字深度報告與精裝 PDF 為單次買斷 $19 USD（絕無任何訂閱扣款）。',
+        act5BoxTitle: '即時入庫與 PDF 專函寄送',
+        act5BoxBody: '免註冊即可測算。60 秒生成免費預覽；解鎖後的完整版將永久留存於你的免密私人空間。',
+        intents: {
+          general:  '✦ 準備啟封：完整五行能量與人生節律藍圖',
+          elements: '✦ 已鎖定視角：生成專屬五行分享卡與空間調頻指南',
+          wealth:   '✦ 已鎖定視角：解析你的財富流向與理財盲區',
+          career:   '✦ 已鎖定視角：定位你即將到來的事業「躍升窗口」',
+          love:     '✦ 已鎖定視角：解碼你的親密關係引力與伴侶契合度',
+          vitality: '✦ 已鎖定視角：辨識你的精力耗竭訊號與日常蓄能元素'
+        },
+        formTitle: '輸入你的生辰時刻',
+        formMeta: '60秒 · 免註冊',
+        formNameLabel: '你的稱呼', formOpt: '選填', formNamePh: '例如：林語、Maya',
+        formDateLabel: '出生日期',
+        months: ['月份','1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
+        formDayPh: '日', formYearPh: '西元年',
+        formTimeLabel: '出生時間',
+        modeFull: '真太陽時完整校準', modeThree: '三柱校準模式（核心精度85%+）',
+        hourPh: '時', minPh: '分', formAm: '上午', formPm: '下午',
+        formUnknown: '不確定確切出生時間（仍可精準校準 85%+ 核心五行）',
+        formCityLabel: '出生城市（用於真太陽時經度校準）',
+        formCityPh: '例如：台北、香港、洛杉磯、溫哥華',
+        customCityPrefix: '使用自訂城市：',
+        solarTruePrefix: '真太陽時經度校準：',
+        solarCustomPrefix: '標準太陽時校準已鎖定：',
+        formSubmit: '免費啟封我的五行命盤 →',
+        errDate: '請輸入有效的公曆出生日期（1920–2026）。',
+        errTime: '請選擇出生時與分，或勾選「不確定確切出生時間」。',
+        errCity: '請從下拉選單中選擇你的出生城市。',
+        toastTitle: '✦ 生辰座標校準完成',
+        toastBody: '正式上線環境中，提交後將即刻跳轉至免費五行預覽頁、可下載分享卡，以及可選的 $19 單次買斷完整深度報告。',
+        footerPrivacy: '隱私權政策', footerTerms: '服務條款', footerRefund: '退款政策', footerDisclaimer: '免責聲明',
+        footerLegal: '本網站內容僅供自我探索、東方文化賞析與休閒娛樂參考。QIFORM 致力於以現代視角詮釋傳統東方五行哲學，絕不構成任何醫療、心理諮商、財務投資或法律建議。'
+      },
+
+      es: {
+        shortCode: 'ES',
+        htmlLang: 'es',
+        lhBadge: '排版校准: ES · H1行高 1.16 · H2 1.22 · 正文 1.74 (防重音符碰撞)',
+        pageTitle: 'QIFORM — Antes de hablar, el tiempo ya conocía tu forma',
+        headerCta: 'Abrir Mi Mapa',
+        railAwakening: 'Despertar',
+        railBreath: 'Primer Aliento',
+        railCurrents: 'Cinco Corrientes',
+        railFortune: 'Mareas y Rumbo',
+        railGravity: 'Órbita y Pulso',
+        railImprint: 'Tu Huella',
+        prologueEyebrow: 'EL ARCHIVO CELESTE DEL TIEMPO',
+        prologueH1: '<span class="drop-swash">A</span>ntes de hablar,<br />el tiempo ya conocía<br /><em class="italic text-[#E8C693]">tu forma.</em>',
+        prologueSub: 'En tu primer aliento, cinco corrientes elementales trazaron el ritmo oculto de cómo amas, creces y cambias de ciclo. Desliza la luz sobre el lienzo o abre tu instante natal ahora.',
+        prologueExplore: 'Recorrer los Cinco Capítulos ↓',
+        prologueUnseal: 'Abrir Mi Mapa →',
+        artifacts: {
+          metal: { tag: 'PIEZA ILUMINADA · METAL',  title: 'Brújula de Latón — El Sentido del Tiempo', desc: 'Sabe cuándo se cierra un ciclo y hacia qué horizonte aguarda tu próxima expansión.' },
+          wood:  { tag: 'PIEZA ILUMINADA · MADERA', title: 'Calabaza Celadón y Pino — Impulso Vital', desc: 'Renovación serena, ramas creativas y un crecimiento firme a largo plazo.' },
+          earth: { tag: 'PIEZA ILUMINADA · TIERRA', title: 'Citrino en Bruto — Abundancia Firme', desc: 'La gravedad que sostiene el valor, la confianza y la calma bajo presión.' },
+          fire:  { tag: 'PIEZA ILUMINADA · FUEGO',  title: 'Incensario de Bronce — Chispa y Magnetismo', desc: 'Presencia luminosa y pasión, junto a la lucidez para no agotarte.' },
+          water: { tag: 'PIEZA ILUMINADA · AGUA',   title: 'Esfera Cobalto — Intuición Profunda', desc: 'Quietud bajo el ruido, hondura emocional y claridad estratégica fluida.' }
+        },
+        act1Eyebrow: 'EL PRIMER ALIENTO',
+        act1H2: '<span class="drop-swash">N</span>o es superstición. Es tu configuración solar de origen.',
+        act1Body: 'Hace tres milenios, los astrónomos de Oriente observaron que la longitud solar de tu año, estación, día y hora de nacimiento deja una firma elemental: la cadencia con la que tu energía asciende, choca y madura.',
+        act1Cta: 'Descifrar Mi Coordenada Natal →',
+        act1ColophonTitle: 'AÑO · MES SOLAR · DÍA · HORA SOLAR REAL',
+        act1ColophonDesc: 'Cuatro coordenadas estacionales fijadas en el instante en que llegaste.',
+        act2Eyebrow: 'LAS CINCO CORRIENTES',
+        act2H2: '<span class="drop-swash">M</span>adera, Fuego, Tierra, Metal, Agua.',
+        act2Body: 'Nadie nace con un equilibrio perfecto del 20%. Casi todos ardemos en un elemento y carecemos de otro. Genera al instante tu carta compartible, junto con los tonos, texturas y objetos que te devuelven calma.',
+        act2Cta: 'Crear Mi Carta Elemental →',
+        phoneArchetype: 'Madera Yin',
+        phoneSubtitle: 'Liana Sutil',
+        phoneFire: 'FUEGO', phoneWood: 'MADERA', phoneWater: 'AGUA',
+        phoneCtaDesktop: 'Crear Carta →', phoneCtaMobile: 'CARTA →',
+        act3aEyebrow: 'MAREAS Y RUMBO · RIQUEZA',
+        act3aH2: '<span class="drop-swash">C</span>ómo te encuentra la abundancia — y por dónde se escapa.',
+        act3aBody: 'Algunos mapas construyen patrimonio mediante activos estables; otros despegan con proyectos creativos o alianzas clave. Deja de imitar el ritmo financiero ajeno y lee el tuyo.',
+        act3aCta: 'Trazar Mi Flujo de Valor →',
+        cardWealthTag: 'RIQUEZA ↗',
+        act3bEyebrow: 'MAREAS Y RUMBO · MOMENTO PROFESIONAL',
+        act3bH2: 'Conoce la estación para sembrar en silencio — y el año para <em class="italic text-[#FCE0AF]">saltar.</em>',
+        act3bBody: 'El esfuerzo importa, pero el viento estacional decide hasta dónde llega. Traza tus ciclos profesionales para dejar de forzar puertas cerradas y reconocer tu verdadera ventana de giro.',
+        act3bCta: 'Hora de Saltar — Ubicar Mi Año →',
+        monolithTopLeft: 'PRÓXIMO CICLO', monolithTopRight: 'TRÁNSITO SOLAR',
+        monolithMain: 'HORA DE SALTAR',
+        monolithBotLeft: 'Pulsa para ubicar tu año clave', monolithBotRight: 'ABRIR ↗',
+        act4Eyebrow: 'ÓRBITA Y PULSO · DÍPTICO EN GRABADO AL COBRE',
+        act4H2: 'Quién atrae tu corazón a su órbita — y qué devuelve el pulso a tus días.',
+        act4BadgeLeft: 'RESONANCIA ELEMENTAL ♥',
+        act4BadgeRight: '⚡ 18% · RECARGAR CON AGUA',
+        act4LoveTag: 'LÁMINA IZQUIERDA · GRAVEDAD AFECTIVA',
+        act4LoveTitle: 'Amor y Química Magnética',
+        act4LoveBody: 'Descubre por qué ciertas presencias te atraen al instante, cómo te proteges ante la tensión emocional y qué elementos de pareja cultivan calma duradera en lugar de desgaste.',
+        act4LoveCta: 'Descifrar Mi Gravedad Afectiva →',
+        act4VitTag: 'LÁMINA DERECHA · MAREAS ESTACIONALES',
+        act4VitTitle: 'Vitalidad y Ritmo Diario de Energía',
+        act4VitBody: '¿Por qué rindes con brillo durante semanas y de pronto caes en el agotamiento? Detecta tus primeras señales de fatiga y adopta hábitos de descanso, espacio y ritmo que recargan tu energía.',
+        act4VitCta: 'Hallar Mi Ritmo de Recarga →',
+        act5Eyebrow: 'TU HUELLA · CALIBRACIÓN PERSONAL',
+        act5H2: '<span class="drop-swash">A</span>bre el mapa trazado en tu nacimiento.',
+        act5Body: 'Ingresa tu fecha, hora y ciudad de nacimiento. Tu vista previa gratuita muestra al instante tu arquetipo elemental, tu carta compartible y tus proporciones; la monografía completa de 2.500 palabras y su PDF son opcionales por un único pago de $19 USD (sin suscripciones, nunca).',
+        act5BoxTitle: 'Archivo Instantáneo y Envío en PDF',
+        act5BoxBody: 'Sin crear cuenta. La vista gratuita se genera en 60 segundos; la edición completa permanece para siempre en tu espacio sin contraseñas.',
+        intents: {
+          general:  '✦ LISTO PARA ABRIR: TU MAPA ELEMENTAL Y VITAL COMPLETO',
+          elements: '✦ ENFOQUE ACTIVO: TU CARTA ELEMENTAL Y GUÍA DE EQUILIBRIO',
+          wealth:   '✦ ENFOQUE ACTIVO: TU FLUJO DE RIQUEZA Y PUNTOS CIEGOS FINANCIEROS',
+          career:   '✦ ENFOQUE ACTIVO: UBICANDO TU PRÓXIMA VENTANA DE SALTO PROFESIONAL',
+          love:     '✦ ENFOQUE ACTIVO: DESCIFRANDO TU GRAVEDAD AFECTIVA Y QUÍMICA',
+          vitality: '✦ ENFOQUE ACTIVO: DETECTANDO TUS SEÑALES DE FATIGA Y ELEMENTO DE RECARGA'
+        },
+        formTitle: 'Ingresa Tu Instante Natal',
+        formMeta: '60S · SIN REGISTRO',
+        formNameLabel: 'Nombre', formOpt: 'OPCIONAL', formNamePh: 'ej. Elena',
+        formDateLabel: 'Fecha de Nacimiento',
+        months: ['Mes','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],
+        formDayPh: 'DD', formYearPh: 'AAAA',
+        formTimeLabel: 'Hora de Nacimiento',
+        modeFull: 'PRECISIÓN SOLAR COMPLETA', modeThree: 'TRES PILARES (85%+)',
+        hourPh: 'HH', minPh: 'MM', formAm: 'AM', formPm: 'PM',
+        formUnknown: 'No conozco mi hora exacta (85%+ de precisión elemental)',
+        formCityLabel: 'Ciudad de Nacimiento (Longitud Solar)',
+        formCityPh: 'ej. Madrid, Ciudad de México, Miami, Los Ángeles',
+        customCityPrefix: 'Usar ciudad: ',
+        solarTruePrefix: 'LONGITUD SOLAR REAL: ',
+        solarCustomPrefix: 'CALIBRACIÓN SOLAR ESTÁNDAR: ',
+        formSubmit: 'Abrir Mi Mapa Gratuito →',
+        errDate: 'Introduce una fecha de nacimiento válida (1920–2026).',
+        errTime: 'Selecciona tu hora y minuto, o marca «No conozco mi hora exacta».',
+        errCity: 'Selecciona tu ciudad de nacimiento de la lista desplegable.',
+        toastTitle: '✦ Calibración Completada',
+        toastBody: 'En la versión activa, esto te lleva de inmediato a tu Vista Previa Elemental gratuita, tu Carta Compartible y la Monografía Completa opcional ($19 USD, pago único).',
+        footerPrivacy: 'Privacidad', footerTerms: 'Términos', footerRefund: 'Reembolsos', footerDisclaimer: 'Aviso Legal',
+        footerLegal: 'Solo con fines de autorreflexión, apreciación cultural y entretenimiento. QIFORM ofrece interpretaciones modernas inspiradas en la filosofía oriental tradicional de los Cinco Elementos y no constituye asesoramiento médico, psicológico, financiero ni legal.'
+      },
+
+      fr: {
+        shortCode: 'FR',
+        htmlLang: 'fr',
+        lhBadge: '排版校准: FR · H1行高 1.16 · H2 1.22 · 正文 1.74 (防重音符碰撞)',
+        pageTitle: 'QIFORM — Avant votre premier mot, le temps connaissait déjà votre forme',
+        headerCta: 'Ouvrir Ma Carte',
+        railAwakening: 'Éveil',
+        railBreath: 'Premier Souffle',
+        railCurrents: 'Cinq Courants',
+        railFortune: 'Marées & Élan',
+        railGravity: 'Orbite & Pouls',
+        railImprint: 'Votre Empreinte',
+        prologueEyebrow: 'L’ARCHIVE CÉLESTE DU TEMPS',
+        prologueH1: '<span class="drop-swash">A</span>vant votre premier mot,<br />le temps connaissait déjà<br /><em class="italic text-[#E8C693]">votre forme.</em>',
+        prologueSub: 'À votre premier souffle, cinq courants élémentaires ont tracé le rythme secret de vos liens, de votre essor et de vos tournants. Promenez la lumière sur la toile — ou ouvrez votre instant natal.',
+        prologueExplore: 'Parcourir les Cinq Chapitres ↓',
+        prologueUnseal: 'Ouvrir Ma Carte →',
+        artifacts: {
+          metal: { tag: 'ARTEFACT ÉCLAIRÉ · MÉTAL', title: 'Boussole en Laiton — Le Sens du Temps', desc: 'Sait quand une ère s’achève — et vers quel horizon s’ouvre votre prochain essor.' },
+          wood:  { tag: 'ARTEFACT ÉCLAIRÉ · BOIS',  title: 'Gourde Céladon & Pin — Élan Ascendant', desc: 'Renouveau paisible, ramification créative et croissance durable sur le temps long.' },
+          earth: { tag: 'ARTEFACT ÉCLAIRÉ · TERRE', title: 'Citrine Brute — Abundancia Ancrée', desc: 'La gravité qui retient la valeur, la confiance et l’aplomb sous la pression.' },
+          fire:  { tag: 'ARTEFACT ÉCLAIRÉ · FEU',   title: 'Brûle-Parfum en Bronze — Éclat & Magnétisme', desc: 'Présence rayonnante et ardeur — alliées à la sagesse de ne pas s’épuiser.' },
+          water: { tag: 'ARTEFACT ÉCLAIRÉ · EAU',   title: 'Sphère Cobalt — Intuition Profonde', desc: 'Calme sous le tumulte, profondeur intérieure et clarté stratégique fluide.' }
+        },
+        act1Eyebrow: 'LE PREMIER SOUFFLE',
+        act1H2: '<span class="drop-swash">P</span>oint de superstition. Votre architecture solaire d’origine.',
+        act1Body: 'Il y a trois millénaires, les astronomes d’Orient observèrent que la longitude solaire de votre année, saison, jour et heure de naissance laisse une signature élémentaire durable — façonnant vos élans, frictions et cycles.',
+        act1Cta: 'Déchiffrer Mon Instant Natal →',
+        act1ColophonTitle: 'ANNÉE · MOIS SOLAIRE · JOUR · HEURE SOLAIRE VRAIE',
+        act1ColophonDesc: 'Quatre coordonnées saisonnières saisies à l’instant de votre arrivée.',
+        act2Eyebrow: 'LES CINQ COURANTS',
+        act2H2: '<span class="drop-swash">B</span>ois, Feu, Terre, Métal, Eau.',
+        act2Body: 'Nul ne naît dans une symétrie parfaite de 20 %. Nous débordons presque tous d’un élément tout en manquant d’un autre. Générez aussitôt votre carte à partager, ainsi que les teintes et matières qui vous rééquilibrent.',
+        act2Cta: 'Créer Ma Carte Élémentaire →',
+        phoneArchetype: 'Bois Yin',
+        phoneSubtitle: 'Liane Vive',
+        phoneFire: 'FEU', phoneWood: 'BOIS', phoneWater: 'EAU',
+        phoneCtaDesktop: 'Créer Carte →', phoneCtaMobile: 'CARTE →',
+        act3aEyebrow: 'MARÉES & ÉLAN · ABONDANCE',
+        act3aH2: '<span class="drop-swash">C</span>omment l’abondance vous trouve — et où elle s’évapore.',
+        act3aBody: 'Certaines cartes bâtissent la valeur par l’accumulation patiente ; d’autres s’épanouissent par l’initiative créative ou les alliances stratégiques. Cessez d’imiter le rythme d’autrui et lisez le vôtre.',
+        act3aCta: 'Lire Mon Flux d’Abondance →',
+        cardWealthTag: 'RICHESSE ↗',
+        act3bEyebrow: 'MARÉES & ÉLAN · CAP PROFESSIONNEL',
+        act3bH2: 'Sachez la saison pour bâtir en silence — et l’année pour <em class="italic text-[#FCE0AF]">sauter.</em>',
+        act3bBody: 'L’effort compte, mais le vent saisonnier décide de sa portée. Cartographiez vos cycles professionnels afin de ne plus forcer des portes closes et de saisir votre vrai tournant.',
+        act3bCta: 'L’Heure du Saut — Situer Mon Année →',
+        monolithTopLeft: 'PROCHAIN CYCLE', monolithTopRight: 'TRANSIT SOLAIRE',
+        monolithMain: 'L’HEURE DU SAUT',
+        monolithBotLeft: 'Cliquer pour situer votre année', monolithBotRight: 'OUVRIR ↗',
+        act4Eyebrow: 'ORBITE & POULS · DIPTYQUE EN TAILLE-DOUCE',
+        act4H2: 'Qui attire votre cœur en orbite — et ce qui ravive votre pouls quotidien.',
+        act4BadgeLeft: 'RÉSONANCE ÉLÉMENTAIRE ♥',
+        act4BadgeRight: '⚡ 18% · RECHARGE PAR L’EAU',
+        act4LoveTag: 'PLANCHE GAUCHE · GRAVITÉ RELATIONNELLE',
+        act4LoveTitle: 'Amour & Alchimie Magnétique',
+        act4LoveBody: 'Découvrez pourquoi certaines personnalités vous attirent d’emblée, comment vous vous protégez sous tension et quels éléments partenaires nourrissent une paix durable plutôt que la friction.',
+        act4LoveCta: 'Décoder Ma Gravité Amoureuse →',
+        act4VitTag: 'PLANCHE DROITE · MARÉES SAISONNIÈRES',
+        act4VitTitle: 'Vitalité & Rythme d’Énergie Quotidien',
+        act4VitBody: 'Pourquoi avancez-vous avec éclat durant des semaines avant de frôler l’épuisement ? Repérez vos signaux précoces de fatigue et les rituels de sommeil, d’espace et de saison qui vous rechargent.',
+        act4VitCta: 'Trouver Mon Rythme de Recharge →',
+        act5Eyebrow: 'VOTRE EMPREINTE · CALIBRATION PERSONNELLE',
+        act5H2: '<span class="drop-swash">O</span>uvrez la carte tracée à votre naissance.',
+        act5Body: 'Indiquez votre date, heure et ville de naissance. Votre aperçu gratuit révèle aussitôt votre archétype élémentaire, votre carte à partager et vos proportions ; la monographie complète de 2 500 mots et son PDF restent optionnels en accès unique à 19 $ USD (sans aucun abonnement).',
+        act5BoxTitle: 'Archive Instantanée & Envoi PDF',
+        act5BoxBody: 'Sans création de compte. Aperçu gratuit en 60 secondes ; l’édition complète reste accessible à vie dans votre espace sans mot de passe.',
+        intents: {
+          general:  '✦ PRÊT À OUVRIR : VOTRE CARTE DES CINQ ÉLÉMENTS COMPLÈTE',
+          elements: '✦ CAP ACTIVÉ : VOTRE CARTE ÉLÉMENTAIRE & GUIDE D’HARMONIE',
+          wealth:   '✦ CAP ACTIVÉ : VOTRE FLUX D’ABONDANCE & ANGLES MORTS FINANCIERS',
+          career:   '✦ CAP ACTIVÉ : REPÉRAGE DE VOTRE PROCHAINE FENÊTRE D’ESSOR',
+          love:     '✦ CAP ACTIVÉ : DÉCODAGE DE VOTRE GRAVITÉ AMOUREUSE & ALCHIMIE',
+          vitality: '✦ CAP ACTIVÉ : REPÉRAGE DE VOS SIGNAUX DE FATIGUE & ÉLÉMENT RECHARGE'
+        },
+        formTitle: 'Votre Instant de Naissance',
+        formMeta: '60S · SANS COMPTE',
+        formNameLabel: 'Prénom', formOpt: 'FACULTATIF', formNamePh: 'ex. Camille',
+        formDateLabel: 'Date de Naissance',
+        months: ['Mois','Jan','Fév','Mar','Avr','Mai','Juin','Juil','Août','Sep','Oct','Nov','Déc'],
+        formDayPh: 'JJ', formYearPh: 'AAAA',
+        formTimeLabel: 'Heure de Naissance',
+        modeFull: 'PRÉCISION SOLAIRE COMPLÈTE', modeThree: 'TROIS PILIERS (85 %+)',
+        hourPh: 'HH', minPh: 'MM', formAm: 'AM', formPm: 'PM',
+        formUnknown: 'Heure exacte inconnue (fidélité élémentaire de 85 %+)',
+        formCityLabel: 'Ville de Naissance (Longitude Solaire)',
+        formCityPh: 'ex. Paris, Montréal, Genève, Lyon',
+        customCityPrefix: 'Utiliser la ville : ',
+        solarTruePrefix: 'LONGITUDE SOLAIRE VRAIE : ',
+        solarCustomPrefix: 'CALIBRATION SOLAIRE STANDARD : ',
+        formSubmit: 'Ouvrir Ma Carte Gratuite →',
+        errDate: 'Veuillez saisir une date de naissance valide (1920–2026).',
+        errTime: 'Sélectionnez votre heure et minute, ou cochez « Heure exacte inconnue ».',
+        errCity: 'Veuillez choisir votre ville de naissance dans la liste.',
+        toastTitle: '✦ Calibration Terminée',
+        toastBody: 'En version en ligne, vous accédez immédiatement à votre Aperçu Élémentaire gratuit, votre Carte à Partager et la Monographie Complète optionnelle (19 $ USD, paiement unique).',
+        footerPrivacy: 'Confidentialité', footerTerms: 'Conditions', footerRefund: 'Remboursement', footerDisclaimer: 'Avertissement',
+        footerLegal: 'À des fins d’introspection, d’appréciation culturelle et de divertissement uniquement. QIFORM propose des lectures modernes inspirées de la philosophie orientale des Cinq Éléments et ne fournit aucun avis médical, psychologique, financier ou juridique.'
+      }
+    };
+
+    // Fix minor French typo in earth title cleanly
+    I18N.fr.artifacts.earth.title = 'Citrine Brute — Abondance Ancrée';
+
+    let currentLang = 'en';
+    let currentIntent = 'general';
+    let currentArtifactKey = 'metal';
+    let ampm = 'AM';
+    let selectedCity = null;
+
+    const renRoot = document.getElementById('ren-root');
+    const intentBanner = document.getElementById('intent-banner');
+    const formCardBox = document.getElementById('form-card-box');
+    const unknownCb = document.getElementById('f-unknown');
+    const solarNote = document.getElementById('solar-note');
+
+    const ELEMENT_STYLE = {
+      metal: { hex: '#E8C693', rgb: [0.96, 0.80, 0.52] },
+      wood:  { hex: '#7AC4A5', rgb: [0.58, 0.88, 0.72] },
+      earth: { hex: '#EBB85E', rgb: [0.98, 0.78, 0.36] },
+      fire:  { hex: '#E87A5D', rgb: [0.98, 0.54, 0.38] },
+      water: { hex: '#7DB2F0', rgb: [0.52, 0.76, 0.98] }
+    };
+
+    let targetTint = [...ELEMENT_STYLE.metal.rgb];
+    let curTint = [...ELEMENT_STYLE.metal.rgb];
+    let swapTimer = null;
+
+    function renderArtifactCard(objKey, animateSwap = false) {
+      const changed = currentArtifactKey !== objKey;
+      currentArtifactKey = objKey;
+      const dict = I18N[currentLang] || I18N.en;
+      const item = dict.artifacts[objKey] || dict.artifacts.metal;
+      const st = ELEMENT_STYLE[objKey] || ELEMENT_STYLE.metal;
+      targetTint = [...st.rgb];
+
+      const cardEl = document.getElementById('obj-card');
+      const tagEl = document.getElementById('obj-tag');
+      const wrapEl = document.getElementById('obj-text-wrap');
+      cardEl.style.borderLeftColor = st.hex;
+      tagEl.style.color = st.hex;
+
+      document.querySelectorAll('.art-pin').forEach(p => p.classList.toggle('active', p.dataset.obj === objKey));
+      document.querySelectorAll('[data-pick-obj]').forEach(b => b.classList.toggle('is-active', b.getAttribute('data-pick-obj') === objKey));
+
+      const applyCopy = () => {
+        tagEl.textContent = item.tag;
+        document.getElementById('obj-title').textContent = item.title;
+        document.getElementById('obj-desc').textContent = item.desc;
+      };
+
+      if (animateSwap && changed) {
+        wrapEl.classList.add('is-swapping');
+        clearTimeout(swapTimer);
+        swapTimer = setTimeout(() => {
+          applyCopy();
+          wrapEl.classList.remove('is-swapping');
+        }, 120);
+      } else {
+        applyCopy();
+      }
+    }
+
+    function renderSolarNote() {
+      if (!selectedCity) return;
+      const dict = I18N[currentLang] || I18N.en;
+      const diff = Math.round((selectedCity.lon - selectedCity.stdLon) * 4);
+      solarNote.textContent = selectedCity.custom
+        ? `${dict.solarCustomPrefix}${selectedCity.label.toUpperCase()}`
+        : `${dict.solarTruePrefix}${Math.abs(selectedCity.lon).toFixed(2)}°${selectedCity.lon >= 0 ? 'E' : 'W'} (${diff >= 0 ? '+' : ''}${diff}m · ${selectedCity.tz})`;
+    }
+
+    function setLanguage(lang) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      const dict = I18N[lang];
+
+      document.documentElement.lang = dict.htmlLang;
+      renRoot.setAttribute('data-lang', lang);
+      document.title = dict.pageTitle;
+      document.getElementById('lang-current-code').textContent = dict.shortCode;
+      const lhEl = document.getElementById('lh-readout'); if (lhEl) lhEl.textContent = dict.lhBadge;
+
+      document.querySelectorAll('[data-set-lang]').forEach(btn => {
+        const active = btn.getAttribute('data-set-lang') === lang;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k] !== undefined) el.textContent = dict[k];
+      });
+
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const k = el.getAttribute('data-i18n-html');
+        if (dict[k] !== undefined) el.innerHTML = dict[k];
+      });
+
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        const k = el.getAttribute('data-i18n-ph');
+        if (dict[k] !== undefined) el.setAttribute('placeholder', dict[k]);
+      });
+
+      // Localize Month options
+      const monthSel = document.getElementById('f-month');
+      Array.from(monthSel.options).forEach((opt, idx) => {
+        if (dict.months[idx]) opt.textContent = dict.months[idx];
+      });
+      document.getElementById('opt-hour-ph').textContent = dict.hourPh;
+      document.getElementById('opt-min-ph').textContent = dict.minPh;
+
+      // Refresh stateful widgets
+      intentBanner.textContent = dict.intents[currentIntent] || dict.intents.general;
+      document.getElementById('pillar-mode').textContent = unknownCb.checked ? dict.modeThree : dict.modeFull;
+      renderArtifactCard(currentArtifactKey);
+      renderSolarNote();
+
+      // Clear or refresh visible errors in active language
+      const errD = document.getElementById('err-date');
+      if (!errD.classList.contains('hidden')) errD.textContent = dict.errDate;
+      const errT = document.getElementById('err-time');
+      if (!errT.classList.contains('hidden')) errT.textContent = dict.errTime;
+      const errC = document.getElementById('err-city');
+      if (!errC.classList.contains('hidden')) errC.textContent = dict.errCity;
+      document.getElementById('submit-toast').classList.add('hidden');
+    }
+
+    // Header Language Dropdown Interactions
+    const langTrigger = document.getElementById('lang-trigger');
+    const langMenu = document.getElementById('lang-menu');
+    const langChevron = document.getElementById('lang-chevron');
+
+    function closeLangMenu() {
+      langMenu.classList.add('hidden');
+      langTrigger.setAttribute('aria-expanded', 'false');
+      langChevron.style.transform = 'rotate(0deg)';
+    }
+
+    langTrigger.addEventListener('click', e => {
+      e.stopPropagation();
+      const willOpen = langMenu.classList.contains('hidden');
+      langMenu.classList.toggle('hidden', !willOpen);
+      langTrigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      langChevron.style.transform = willOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+    });
+
+    document.querySelectorAll('[data-set-lang]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        setLanguage(btn.getAttribute('data-set-lang'));
+        closeLangMenu();
+      });
+    });
+
+    document.addEventListener('click', e => {
+      if (!document.getElementById('lang-switcher').contains(e.target)) closeLangMenu();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLangMenu();
+    });
+
+    // 2. Contextual Intent Jump System
+    document.querySelectorAll('.jump-to-form').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentIntent = btn.dataset.intent || 'general';
+        const dict = I18N[currentLang] || I18N.en;
+        intentBanner.textContent = dict.intents[currentIntent] || dict.intents.general;
+        document.getElementById('act-imprint').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        formCardBox.style.boxShadow = '0 0 0 2px #E8C693, 0 28px 72px rgba(0, 0, 0, 0.65)';
+        setTimeout(() => {
+          formCardBox.style.boxShadow = '0 28px 72px rgba(0, 0, 0, 0.65)';
+          document.getElementById('f-month').focus({ preventScroll: true });
+        }, 900);
+      });
+    });
+
+    // 3. Permanent Bottom-Left Chapter Rail Scroll Spy
+    const actIds = ['act-awakening', 'act-breath', 'act-currents', 'act-fortune', 'act-gravity', 'act-imprint'];
+    const spyObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          document.querySelectorAll('.rail-link').forEach(a => {
+            const active = a.dataset.rail === entry.target.id;
+            a.style.color = active ? '#E8C693' : '#9E9688';
+            a.style.fontWeight = active ? '600' : '400';
+          });
+        }
+      });
+    }, { threshold: 0.22 });
+    actIds.forEach(id => { const el = document.getElementById(id); if (el) spyObserver.observe(el); });
+
+    // 4. Prologue WebGL GLSL Caravaggio Torchlight Shader + Unobstructed 5-Artifact Magnetic Sensing
+    let targetUV = [...ARTIFACT_UVS.metal], curUV = [...ARTIFACT_UVS.metal];
+    const heroSec = document.getElementById('act-awakening');
+    function syncHeroPins() {
+      const w = heroSec.clientWidth, h = heroSec.clientHeight;
+      if (!w || !h) return;
+      const ca = w / h, ia = 16 / 9;
+      document.querySelectorAll('.art-pin').forEach(pin => {
+        const uv = ARTIFACT_UVS[pin.dataset.obj];
+        if (!uv) return;
+        const ix = uv[0], iy = 1.0 - uv[1];
+        const cx = ca < ia ? (ix - 0.58) * (ia / ca) + 0.58 : ix;
+        const cy = ca >= ia ? (iy - 0.5) * (ca / ia) + 0.5 : iy;
+        pin.style.left = (cx * 100).toFixed(2) + '%';
+        pin.style.top = (cy * 100).toFixed(2) + '%';
+      });
+    }
+    new ResizeObserver(syncHeroPins).observe(heroSec);
+
+    function activateArtifact(objKey, snapLight = true) {
+      const uv = ARTIFACT_UVS[objKey];
+      if (!uv) return;
+      if (snapLight) targetUV = [...uv];
+      if (currentArtifactKey !== objKey) {
+        renderArtifactCard(objKey, true);
+      }
+    }
+
+    document.querySelectorAll('.art-pin').forEach(pin => {
+      const fn = () => activateArtifact(pin.dataset.obj, true);
+      pin.addEventListener('pointerenter', fn);
+      pin.addEventListener('mouseenter', fn);
+      pin.addEventListener('click', fn);
+      pin.addEventListener('focus', fn);
+    });
+
+    document.querySelectorAll('[data-pick-obj]').forEach(btn => {
+      btn.addEventListener('click', () => activateArtifact(btn.getAttribute('data-pick-obj'), true));
+    });
+
+    const heroCanvas = document.getElementById('hero-gl-canvas');
+    const gl = heroCanvas.getContext('webgl');
+    if (gl && URI_HERO) {
+      const vs = `attribute vec2 a_p; varying vec2 v_uv; void main(){ v_uv=a_p*0.5+0.5; gl_Position=vec4(a_p,0.0,1.0); }`;
+      const fs = `
+        precision highp float;
+        varying vec2 v_uv;
+        uniform sampler2D u_tex;
+        uniform vec2 u_res;
+        uniform float u_t;
+        uniform vec2 u_m;
+        uniform vec3 u_tint;
+        void main() {
+          float ca = u_res.x / max(u_res.y, 1.0);
+          float ia = 16.0 / 9.0;
+          vec2 uv = v_uv;
+          if (ca < ia) { uv.x = (v_uv.x - 0.58) * (ca / ia) + 0.58; }
+          else { uv.y = (v_uv.y - 0.5) * (ia / ca) + 0.5; }
+          vec2 d = uv - u_m;
+          float dist = length(d * vec2(ia, 1.0));
+          vec2 rip = normalize(d + 0.0001) * sin(dist * 24.0 - u_t * 2.6) * exp(-dist * 7.5) * 0.0024;
+          vec3 c = texture2D(u_tex, clamp(uv + rip, 0.002, 0.998)).rgb;
+          float spot = exp(-dist * dist * 6.5);
+          vec3 lit = c * (0.74 + 0.52 * spot) + u_tint * spot * 0.11;
+          gl_FragColor = vec4(clamp(lit, 0.0, 1.0), 1.0);
+        }
+      `;
+      const mk = (t, s) => { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); return sh; };
+      const pr = gl.createProgram();
+      gl.attachShader(pr, mk(gl.VERTEX_SHADER, vs));
+      gl.attachShader(pr, mk(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(pr);
+      gl.useProgram(pr);
+
+      const bf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, bf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(pr, 'a_p');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+      const tx = gl.createTexture();
+      const im = new Image();
+      let ready = false;
+      im.onload = () => {
+        gl.bindTexture(gl.TEXTURE_2D, tx);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+        ready = true;
+      };
+      im.src = URI_HERO;
+
+      const uR = gl.getUniformLocation(pr, 'u_res');
+      const uT = gl.getUniformLocation(pr, 'u_t');
+      const uM = gl.getUniformLocation(pr, 'u_m');
+      const uTint = gl.getUniformLocation(pr, 'u_tint');
+
+      heroSec.addEventListener('pointermove', e => {
+        const r = heroCanvas.getBoundingClientRect();
+        const vx = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(r.width, 1)));
+        const vy = Math.max(0, Math.min(1, 1.0 - (e.clientY - r.top) / Math.max(r.height, 1)));
+        const ca = r.width / Math.max(r.height, 1), ia = 16 / 9;
+        const ix = ca < ia ? (vx - 0.58) * (ca / ia) + 0.58 : vx;
+        const iy = ca >= ia ? (vy - 0.5) * (ia / ca) + 0.5 : vy;
+        targetUV[0] = ix;
+        targetUV[1] = iy;
+
+        // Magnetic UV proximity auto-sense across all 5 painted Feng Shui artifacts!
+        if (ix > 0.47) {
+          let bestKey = null, bestDist = 0.135;
+          for (const [k, uv] of Object.entries(ARTIFACT_UVS)) {
+            const dx = (ix - uv[0]) * 1.35;
+            const dy = iy - uv[1];
+            const dist = Math.hypot(dx, dy);
+            if (dist < bestDist) {
+              bestDist = dist;
+              bestKey = k;
+            }
+          }
+          if (bestKey && bestKey !== currentArtifactKey) {
+            activateArtifact(bestKey, false);
+          }
+        }
+      });
+
+      function tickGL(now) {
+        if (ready) {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const w = Math.floor(heroCanvas.clientWidth * dpr), h = Math.floor(heroCanvas.clientHeight * dpr);
+          if (heroCanvas.width !== w || heroCanvas.height !== h) { heroCanvas.width = w; heroCanvas.height = h; gl.viewport(0,0,w,h); }
+          curUV[0] += (targetUV[0] - curUV[0]) * 0.09;
+          curUV[1] += (targetUV[1] - curUV[1]) * 0.09;
+          curTint[0] += (targetTint[0] - curTint[0]) * 0.08;
+          curTint[1] += (targetTint[1] - curTint[1]) * 0.08;
+          curTint[2] += (targetTint[2] - curTint[2]) * 0.08;
+          gl.uniform2f(uR, w, h);
+          gl.uniform1f(uT, now * 0.001);
+          gl.uniform2f(uM, curUV[0], curUV[1]);
+          gl.uniform3f(uTint, curTint[0], curTint[1], curTint[2]);
+          gl.drawArrays(gl.TRIANGLES, 0, 6);
+        }
+        requestAnimationFrame(tickGL);
+      }
+      requestAnimationFrame(tickGL);
+    }
+
+    // =========================================================================
+    // 4B. LIVING 2.5D MUSEUM GALLERY ENGINE (SCROLL CAMERA DOLLY + CURSOR
+    //     PARALLAX + CANDLELIGHT GLAZE + SUNBEAM DUST MOTES + RAIL PROGRESS)
+    // =========================================================================
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const galleryStages = Array.from(document.querySelectorAll('[data-gallery-stage]')).map(stage => {
+      const plane = stage.querySelector('.oil-camera-plane');
+      const copyPlane = stage.querySelector('[data-copy-plane]');
+      const glaze = stage.querySelector('.oil-light-glaze');
+      const st = {
+        el: stage,
+        kind: stage.getAttribute('data-gallery-stage'),
+        plane,
+        copyPlane,
+        glaze,
+        targetMX: 0, targetMY: 0,
+        curMX: 0, curMY: 0,
+        curP: 0
+      };
+      stage.addEventListener('pointermove', e => {
+        const r = stage.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / Math.max(r.width, 1) - 0.5;
+        const ny = (e.clientY - r.top) / Math.max(r.height, 1) - 0.5;
+        st.targetMX = nx;
+        st.targetMY = ny;
+        if (glaze) {
+          glaze.style.setProperty('--glaze-x', ((nx + 0.5) * 100).toFixed(1) + '%');
+          glaze.style.setProperty('--glaze-y', ((ny + 0.5) * 100).toFixed(1) + '%');
+        }
+      });
+      stage.addEventListener('pointerleave', () => {
+        st.targetMX = 0;
+        st.targetMY = 0;
+      });
+      return st;
+    });
+
+    // Act 2 iPhone Elemental Bars Live Scroll Reveal
+    const act2StageEl = document.getElementById('stage-act2');
+    if (act2StageEl) {
+      const barObs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          document.querySelectorAll('.phone-bar-fill').forEach(bar => {
+            bar.style.width = entry.isIntersecting ? bar.getAttribute('data-bar-target') : '0%';
+          });
+        });
+      }, { threshold: 0.28 });
+      barObs.observe(act2StageEl);
+    }
+
+    // Subtle Museum Sunbeam Dust Motes across Oil Canvases (16 delicate gold motes per visible stage)
+    const moteCanvases = Array.from(document.querySelectorAll('.ambient-motes-canvas')).map(cv => {
+      const ctx = cv.getContext('2d');
+      const motes = Array.from({ length: 16 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 0.8 + Math.random() * 1.4,
+        vx: (Math.random() - 0.42) * 0.00018,
+        vy: -0.00014 - Math.random() * 0.00022,
+        a: 0.14 + Math.random() * 0.28,
+        ph: Math.random() * Math.PI * 2
+      }));
+      return { cv, ctx, motes, visible: false };
+    });
+    const moteObs = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        const item = moteCanvases.find(m => m.cv === en.target);
+        if (item) item.visible = en.isIntersecting;
+      });
+    }, { threshold: 0.05 });
+    moteCanvases.forEach(m => moteObs.observe(m.cv));
+
+    const railFill = document.getElementById('rail-progress-fill');
+
+    function tickGalleryCinema(now) {
+      const vh = Math.max(window.innerHeight || 800, 1);
+      const isDesktopContainer = renRoot.clientWidth >= 820;
+
+      // Update rail molten-gold scroll progress filament
+      if (railFill) {
+        const rr = renRoot.getBoundingClientRect();
+        const scrollable = Math.max(rr.height - vh, 1);
+        const pct = Math.min(1, Math.max(0.08, (-rr.top) / scrollable));
+        railFill.style.height = (pct * 100).toFixed(1) + '%';
+      }
+
+      if (!reducedMotion) {
+        for (const st of galleryStages) {
+          const r = st.el.getBoundingClientRect();
+          if (r.bottom < -vh * 0.6 || r.top > vh * 1.6) continue;
+
+          // Normalized scroll offset: +1 (entering from bottom) -> 0 (centered) -> -1 (departing upward, dolly-in!)
+          const rawP = Math.max(-1.25, Math.min(1.25, (r.top + r.height * 0.5 - vh * 0.5) / (vh * 0.82)));
+          st.curP += (rawP - st.curP) * 0.11;
+          st.curMX += (st.targetMX - st.curMX) * 0.085;
+          st.curMY += (st.targetMY - st.curMY) * 0.085;
+
+          const p = st.curP;
+          if (st.plane) {
+            if (isDesktopContainer) {
+              // Walk-through camera dolly: approaching from below settles 1.09->1.045; scrolling past dollies forward 1.045->1.17!
+              const dollyScale = p >= 0
+                ? 1.045 + p * 0.055
+                : 1.045 + (-p) * 0.125;
+              const scrollYShift = p * -20;
+              const px = st.curMX * -16;
+              const py = st.curMY * -10 + scrollYShift;
+              st.plane.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0) scale(${dollyScale.toFixed(4)})`;
+
+              // Chiaroscuro scroll-scrubbed illumination: emerges from Rembrandt shadow & dissolves softly as you walk past
+              const bright = p >= 0
+                ? Math.max(0.58, 1.03 - p * 0.36)
+                : Math.max(0.50, 1.03 - (-p) * 0.42);
+              st.plane.style.filter = `brightness(${bright.toFixed(3)})`;
+            } else {
+              // Mobile 390px: crisp gentle scroll breathing without cropping edges
+              const mobScale = 1.0 + Math.max(0, 1 - Math.abs(p)) * 0.04;
+              st.plane.style.transform = `scale(${mobScale.toFixed(4)})`;
+              st.plane.style.filter = 'none';
+            }
+          }
+
+          if (st.copyPlane) {
+            if (isDesktopContainer) {
+              const cx = st.curMX * 7;
+              const cy = st.curMY * 4.5 + p * 26;
+              const op = Math.max(0.22, Math.min(1, 1.12 - Math.abs(p) * 0.68));
+              st.copyPlane.style.transform = `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0)`;
+              st.copyPlane.style.opacity = op.toFixed(3);
+            } else {
+              st.copyPlane.style.transform = 'none';
+              st.copyPlane.style.opacity = '1';
+            }
+          }
+        }
+
+        // Render subtle warm gold dust motes in visible oil stages
+        const t = now * 0.001;
+        for (const m of moteCanvases) {
+          if (!m.visible || !m.ctx) continue;
+          const cw = m.cv.clientWidth, ch = m.cv.clientHeight;
+          if (!cw || !ch) continue;
+          if (m.cv.width !== cw || m.cv.height !== ch) { m.cv.width = cw; m.cv.height = ch; }
+          m.ctx.clearRect(0, 0, cw, ch);
+          for (const pt of m.motes) {
+            pt.x += pt.vx;
+            pt.y += pt.vy;
+            if (pt.y < -0.03) { pt.y = 1.03; pt.x = Math.random(); }
+            if (pt.x < -0.03) pt.x = 1.03;
+            if (pt.x > 1.03) pt.x = -0.03;
+            const pulse = 0.55 + 0.45 * Math.sin(t * 1.4 + pt.ph);
+            m.ctx.beginPath();
+            m.ctx.arc(pt.x * cw, pt.y * ch, pt.r, 0, Math.PI * 2);
+            m.ctx.fillStyle = `rgba(246, 214, 158, ${(pt.a * pulse).toFixed(3)})`;
+            m.ctx.fill();
+          }
+        }
+      }
+
+      requestAnimationFrame(tickGalleryCinema);
+    }
+    requestAnimationFrame(tickGalleryCinema);
+
+    // 5. Viewport Switcher & Form Validation
+    const vpFrame = document.getElementById('viewport-frame');
+    [{ id: 'vp-desktop', w: '1220px' }, { id: 'vp-mobile', w: '390px' }].forEach((cfg, _, arr) => {
+      const btnEl = document.getElementById(cfg.id); if (!btnEl) return;
+      btnEl.addEventListener('click', () => {
+        vpFrame.style.maxWidth = cfg.w;
+        arr.forEach(o => {
+          document.getElementById(o.id).className = o.id === cfg.id
+            ? 'px-2.5 py-1 rounded-md font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer'
+            : 'px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer';
+        });
+      });
+    });
+
+    const CITIES = [
+      { label: 'Los Angeles, CA, United States', lon: -118.24, stdLon: -120, tz: 'UTC-8' },
+      { label: 'New York, NY, United States', lon: -74.01, stdLon: -75, tz: 'UTC-5' },
+      { label: 'San Francisco, CA, United States', lon: -122.42, stdLon: -120, tz: 'UTC-8' },
+      { label: 'Vancouver, BC, Canada', lon: -123.12, stdLon: -120, tz: 'UTC-8' },
+      { label: 'Toronto, ON, Canada', lon: -79.38, stdLon: -75, tz: 'UTC-5' },
+      { label: 'London, United Kingdom', lon: -0.13, stdLon: 0, tz: 'UTC+0' },
+      { label: 'Tokyo, Japan (東京)', lon: 139.69, stdLon: 135, tz: 'UTC+9' },
+      { label: 'Osaka, Japan (大阪)', lon: 135.50, stdLon: 135, tz: 'UTC+9' },
+      { label: 'Taipei, Taiwan (台北)', lon: 121.56, stdLon: 120, tz: 'UTC+8' },
+      { label: 'Hong Kong (香港)', lon: 114.17, stdLon: 120, tz: 'UTC+8' },
+      { label: 'Singapore (新加坡)', lon: 103.82, stdLon: 120, tz: 'UTC+8' },
+      { label: 'Madrid, Spain', lon: -3.70, stdLon: 15, tz: 'UTC+1' },
+      { label: 'Mexico City, Mexico', lon: -99.13, stdLon: -90, tz: 'UTC-6' },
+      { label: 'Paris, France', lon: 2.35, stdLon: 15, tz: 'UTC+1' },
+      { label: 'Montréal, QC, Canada', lon: -73.57, stdLon: -75, tz: 'UTC-5' },
+      { label: 'Sydney, NSW, Australia', lon: 151.21, stdLon: 150, tz: 'UTC+10' }
+    ];
+
+    document.querySelectorAll('.ampm-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (unknownCb.checked) return;
+        ampm = btn.dataset.ampm;
+        document.querySelectorAll('.ampm-btn').forEach(b => {
+          b.classList.toggle('is-active', b.dataset.ampm === ampm);
+        });
+      });
+    });
+
+    unknownCb.addEventListener('change', () => {
+      const c = unknownCb.checked;
+      const dict = I18N[currentLang] || I18N.en;
+      document.getElementById('f-hour').disabled = c;
+      document.getElementById('f-minute').disabled = c;
+      document.getElementById('time-inputs').style.opacity = c ? '0.35' : '1';
+      document.getElementById('time-star').classList.toggle('hidden', c);
+      document.getElementById('pillar-mode').textContent = c ? dict.modeThree : dict.modeFull;
+      if (c) document.getElementById('err-time').classList.add('hidden');
+    });
+
+    const cityIn = document.getElementById('f-city');
+    const cityDd = document.getElementById('city-dd');
+
+    function pickCity(c) {
+      selectedCity = c;
+      cityIn.value = c.label;
+      cityDd.classList.add('hidden');
+      document.getElementById('err-city').classList.add('hidden');
+      renderSolarNote();
+      solarNote.classList.remove('hidden');
+    }
+
+    cityIn.addEventListener('input', () => {
+      selectedCity = null;
+      solarNote.classList.add('hidden');
+      const raw = cityIn.value.trim();
+      const q = raw.toLowerCase();
+      if (!q) { cityDd.classList.add('hidden'); return; }
+      const dict = I18N[currentLang] || I18N.en;
+      const hits = CITIES.filter(c => c.label.toLowerCase().includes(q)).slice(0, 6);
+      cityDd.innerHTML = '';
+      const list = hits.length ? hits : [{ label: raw, lon: 0, stdLon: 0, tz: 'SOLAR LOCK', custom: true }];
+      list.forEach(c => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'w-full text-left px-3 py-2.5 text-[13px] text-[#FAF6EE] hover:bg-[#E8C693]/15 flex justify-between cursor-pointer transition';
+        b.innerHTML = `<span>${c.custom ? dict.customCityPrefix + c.label : c.label}</span><span class="f-mono text-[10.5px] text-[#9A9284]">${c.tz}</span>`;
+        b.addEventListener('click', () => pickCity(c));
+        cityDd.appendChild(b);
+      });
+      cityDd.classList.remove('hidden');
+    });
+
+    document.getElementById('imprint-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const dict = I18N[currentLang] || I18N.en;
+      const m = parseInt(document.getElementById('f-month').value, 10);
+      const d = parseInt(document.getElementById('f-day').value, 10);
+      const y = parseInt(document.getElementById('f-year').value, 10);
+      const dt = new Date(y, m - 1, d);
+      const validDate = m >= 1 && m <= 12 && d >= 1 && d <= 31 && y >= 1920 && y <= 2026 &&
+        dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+      if (!validDate) {
+        const err = document.getElementById('err-date');
+        err.textContent = dict.errDate;
+        err.classList.remove('hidden');
+        return;
+      }
+      document.getElementById('err-date').classList.add('hidden');
+
+      const hr = document.getElementById('f-hour').value;
+      const mn = document.getElementById('f-minute').value;
+      if (!unknownCb.checked && (!hr || !mn)) {
+        const errT = document.getElementById('err-time');
+        errT.textContent = dict.errTime;
+        errT.classList.remove('hidden');
+        return;
+      }
+      document.getElementById('err-time').classList.add('hidden');
+
+      if (!selectedCity) {
+        const err = document.getElementById('err-city');
+        err.textContent = dict.errCity;
+        err.classList.remove('hidden');
+        return;
+      }
+      const toast = document.getElementById('submit-toast');
+      const ampmLabel = ampm === 'AM' ? dict.formAm : dict.formPm;
+      const modeLabel = unknownCb.checked ? dict.modeThree : `${hr.padStart(2,'0')}:${mn} ${ampmLabel}`;
+      toast.innerHTML = `<strong>${dict.toastTitle} (${modeLabel} · ${selectedCity.label})</strong><br/>${dict.toastBody}`;
+      toast.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
